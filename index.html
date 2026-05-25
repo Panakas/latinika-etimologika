@@ -1,0 +1,3226 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Λατινικά | Ετυμολογικές Ασκήσεις</title>
+<style>
+  /* ════════════════════════════════════════
+     DESIGN TOKENS — Modern EdTech Palette
+     ════════════════════════════════════════ */
+  :root {
+    /* Φόντο & επιφάνειες */
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+
+    /* Κύριο χρώμα — Deep Navy */
+    --primary: #1E293B;
+    --primary-light: #334155;
+
+    /* Χρώμα αλληλεπίδρασης — Teal */
+    --accent: #0D9488;
+    --accent-light: #CCFBF1;
+
+    /* Κείμενο */
+    --text: #1E293B;
+    --muted: #64748B;
+
+    /* Borders */
+    --border: #E2E8F0;
+
+    /* Feedback */
+    --success: #16A34A;
+    --success-bg: #F0FDF4;
+    --error: #DC2626;
+    --error-bg: #FEF2F2;
+
+    /* Nav */
+    --nav-btn: #F1F5F9;
+
+    /* Misc */
+    --radius: 12px;
+  }
+
+  /* ════ GOOGLE FONT — Inter (clean sans-serif) ════ */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Georgia', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  /* ══ HEADER — Modern sans-serif, navy ══ */
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.4em,4vw,2em);
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.3px;
+  }
+  header .subtitle {
+    font-size: 0.88em;
+    color: var(--muted);
+    margin-top: 5px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  /* ══ NAV — Minimal, λευκό φόντο, λεπτό border ══ */
+  .nav-wrapper {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .nav-label {
+    font-size: 0.68em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+  }
+  .nav-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Κουμπιά αριθμών — minimal, λευκό φόντο */
+  .nav-btn {
+    padding: 7px 13px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.78em, 2.3vw, 0.85em);
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+    position: relative;
+  }
+  .nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  .nav-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    font-weight: 600;
+  }
+
+  /* Κουκκίδα — flat πράσινο για "διαθέσιμο" */
+  .nav-btn.has-exercise::after {
+    content: '';
+    position: absolute;
+    top: 4px; right: 4px;
+    width: 5px; height: 5px;
+    background: #22C55E;
+    border-radius: 50%;
+  }
+  .nav-btn.active.has-exercise::after { background: rgba(255,255,255,0.7); }
+
+  .nav-legend {
+    margin-top: 10px;
+    font-size: 0.72em;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+  .nav-legend .dot {
+    width: 6px; height: 6px;
+    background: #22C55E; border-radius: 50%; display: inline-block;
+  }
+  .nav-divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 12px 0 0;
+  }
+
+  /* Κουμπιά Επανάληψης */
+  .rev-nav-btn {
+    background: var(--card);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.1px;
+  }
+  .rev-nav-btn:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .rev-nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    font-style: normal;
+  }
+
+  /* ══ COMING SOON ══ */
+  .coming-soon {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .coming-soon .cs-icon { font-size: 2.5em; margin-bottom: 12px; }
+  .coming-soon h2 { font-size: 1.2em; color: var(--primary); margin-bottom: 8px; font-weight: 600; }
+  .coming-soon p { font-size: 0.88em; }
+
+  /* ══ EXERCISE WRAPPER ══ */
+  .exercise-wrapper { display: none; }
+  .exercise-wrapper.active { display: block; }
+
+  /* ══ ΚΕΙΜΕΝΟ — λεπτό teal border-left ══ */
+  .keimeno-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    font-size: clamp(0.82em,2.5vw,0.92em);
+    line-height: 1.9;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .keimeno-box h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68em;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .keimeno-box em { color: var(--accent); font-style: italic; font-weight: 700; }
+
+  /* ══ SECTION CARD ══ */
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.95em,3vw,1.05em);
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.65em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+  }
+  .section-desc {
+    font-size: 0.86em;
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-style: normal;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* ══ SCORE BAR ══ */
+  .score-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .score-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88em;
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .progress-wrap { flex:1; min-width:100px; background: var(--border); border-radius:20px; height:8px; overflow:hidden; }
+  .progress-fill { height:100%; background: var(--accent); border-radius:20px; transition:width .4s; width:0%; }
+
+  /* ══ DRAG LAYOUT ══ */
+  .dd-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:768px){
+    /* Mobile DnD: targets αριστερά, chips δεξιά - side by side */
+    .dd-layout { grid-template-columns: 3fr 2fr; gap: 10px; }
+    .target-row { flex-direction: column; align-items: stretch; gap: 3px; }
+    .target-label { min-width: unset; font-size: 0.79em; }
+    .drop-zone { min-height: 38px; font-size: 0.8em; padding: 4px 8px; }
+    .source-pool { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 8px; }
+    .chip { text-align: center; font-size: 0.8em; padding: 10px 6px; }
+    .dd-col-title { font-size: 0.6em; letter-spacing: 0.9px; margin-bottom: 7px; }
+  }
+  .dd-col-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .targets-col { display: flex; flex-direction: column; gap: 8px; }
+  .target-row { display: flex; align-items: center; gap: 8px; }
+  .target-label {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.78em,2.5vw,0.86em);
+    font-style: italic;
+    color: var(--primary);
+    font-weight: 600;
+    min-width: 90px;
+    flex-shrink: 0;
+  }
+
+  /* Dropzones — continuous border, no dashes ══ */
+  .drop-zone {
+    flex:1; min-height: 42px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    display: flex; align-items: center;
+    padding: 4px 10px;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+    font-size: clamp(0.76em,2.3vw,0.84em);
+    color: var(--muted);
+  }
+  .drop-zone .placeholder { color: #94A3B8; pointer-events:none; font-size:.9em; }
+  .drop-zone.drag-over {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    box-shadow: 0 0 0 3px rgba(13,148,136,0.15);
+  }
+  .drop-zone.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: var(--success);
+    font-weight: 600;
+    border-style: solid;
+  }
+  .drop-zone.incorrect {
+    border-color: var(--error);
+    background: var(--error-bg);
+    border-style: solid;
+    animation: shake .45s ease;
+  }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
+  }
+
+  /* Chip pool — clean background ══ */
+  .source-pool {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    min-height: 60px; padding: 12px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+  }
+
+  /* Chips — modern teal outline style ══ */
+  .chip {
+    padding: 8px 14px;
+    background: white;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.78em,2.4vw,0.86em);
+    font-weight: 600;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: background .2s, color .2s, box-shadow .2s, transform .1s;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(13,148,136,0.12);
+  }
+  .chip:hover { background: var(--accent); color: white; box-shadow: 0 2px 8px rgba(13,148,136,0.25); }
+  .chip:active { cursor: grabbing; transform: scale(0.97); }
+  .chip.dragging { opacity: .4; transform: scale(0.95); }
+  .chip.wrong-anim { background: var(--error-bg) !important; border-color: var(--error) !important; color: var(--error) !important; animation: shake .45s ease; }
+
+  /* Ghost — teal ══ */
+  #drag-ghost {
+    position:fixed; pointer-events:none; z-index:9999;
+    padding:8px 14px;
+    background: var(--accent);
+    color: white;
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-size:.86em;
+    font-weight: 600;
+    opacity:.95;
+    transform:translate(-50%,-50%);
+    display:none;
+    white-space:nowrap;
+    box-shadow:0 4px 16px rgba(13,148,136,0.35);
+  }
+
+  /* ══ CONGRATS ══ */
+  .congrats {
+    display:none; text-align:center; padding:16px; font-size:1em;
+    color: var(--success);
+    background: var(--success-bg);
+    border-radius: var(--radius);
+    margin-top:14px; font-weight:700;
+    border:1px solid #BBF7D0;
+    font-family: 'Inter', sans-serif;
+  }
+  .congrats.show { display:block; }
+
+  .btn-row { text-align:center; margin-top:16px; }
+  .btn-reset {
+    padding: 10px 28px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: .88em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-reset:hover {
+    background: var(--primary-light);
+    box-shadow: 0 2px 8px rgba(30,41,59,0.2);
+  }
+
+  /* ══ REVIEW SECTION (unused wrapper — kept for compatibility) ══ */
+  .review-section {
+    margin-top: 36px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .review-header {
+    background: var(--primary);
+    color: white;
+    padding: 16px 22px;
+    font-size: clamp(1em,3vw,1.1em);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    font-family: 'Inter', sans-serif;
+  }
+  .review-header span {
+    font-size: 0.75em; font-weight: 400;
+    opacity: 0.75; margin-left: 10px;
+  }
+  .review-tabs { display:flex; border-bottom:2px solid var(--border); background: var(--bg); }
+  .review-tab-btn {
+    flex:1; padding:12px 10px;
+    background:none; border:none;
+    border-bottom:3px solid transparent; margin-bottom:-2px;
+    font-family:'Inter',sans-serif;
+    font-size:clamp(0.78em,2.5vw,0.88em);
+    color:var(--muted); cursor:pointer;
+    transition:all .2s; font-weight:600;
+  }
+  .review-tab-btn:hover { color:var(--accent); background: var(--accent-light); }
+  .review-tab-btn.active { color:var(--primary); border-bottom-color:var(--accent); background:var(--card); }
+  .review-tab-panel { display:none; padding:22px 20px; }
+  .review-tab-panel.active { display:block; }
+
+  /* ══ MC (Multiple Choice) ══ */
+  .mc-list { display: flex; flex-direction: column; gap: 20px; }
+  .mc-item {}
+  .mc-question {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.84em,2.5vw,0.93em);
+    font-style: normal;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .mc-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mc-opt {
+    padding: 9px 18px;
+    min-height: 44px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.79em,2.3vw,0.86em);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .18s;
+    color: var(--text);
+  }
+  .mc-opt:hover:not(.locked) {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .mc-opt.correct-mc {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+    font-weight: 700;
+  }
+  .mc-opt.wrong-mc {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error);
+    animation: shake .4s ease;
+  }
+  .mc-opt.locked { cursor: default; }
+  .mc-opt.reveal-mc {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+    font-weight: 700;
+  }
+
+  .review-score-bar { display:flex; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+  .review-congrats {
+    display:none; text-align:center; padding:14px; font-size:1em;
+    color:var(--success); background:var(--success-bg); border-radius:var(--radius);
+    margin-top:14px; font-weight:700; border:1px solid #BBF7D0;
+    font-family:'Inter',sans-serif;
+  }
+  .review-congrats.show { display:block; }
+
+  /* ══ RESPONSIVE — TABLET (≤768px) ══ */
+  @media(max-width:768px){
+    body { padding: 12px; }
+    .nav-wrapper { padding: 12px 14px; }
+    .nav-btn { padding: 8px 11px; font-size: 0.84em; }
+    .keimeno-box { padding: 14px 16px; font-size: 0.88em; }
+    .section-card { padding: 16px; }
+    .section-desc { font-size: 0.86em; }
+    .target-label { min-width: 80px; font-size: 0.84em; }
+    .drop-zone { min-height: 44px; font-size: 0.84em; }
+    .chip { font-size: 0.84em; padding: 9px 13px; }
+    .score-bar { gap: 8px; }
+    .score-text { font-size: 0.86em; }
+  }
+
+  /* ══ RESPONSIVE — MOBILE (≤480px) ══ */
+  @media(max-width:480px){
+    body { padding: 8px; }
+    .nav-wrapper { padding: 10px 12px; margin-bottom: 14px; }
+    .nav-grid { gap: 5px; }
+    .nav-btn { padding: 7px 9px; font-size: 0.82em; border-radius: 6px; }
+    .keimeno-box { padding: 12px 14px; font-size: 0.85em; line-height: 1.8; margin-bottom: 14px; }
+    .section-card { padding: 14px 12px; margin-bottom: 14px; }
+    .section-title { font-size: 0.96em; }
+    .section-desc { font-size: 0.83em; margin-bottom: 14px; }
+
+    /* Mobile DnD: 2 columns side-by-side */
+    .dd-layout { grid-template-columns: 3fr 2fr; gap: 7px; }
+    .target-row { flex-direction: column; align-items: stretch; gap: 2px; }
+    .target-label { min-width: unset; font-size: 0.74em; padding: 3px 5px; background: var(--bg); border-radius: 5px; }
+    .drop-zone { min-height: 36px; font-size: 0.76em; padding: 4px 6px; }
+    .targets-col { gap: 7px; }
+    .chip { font-size: 0.76em; padding: 9px 5px; border-radius: 7px; text-align: center; }
+    .source-pool { flex-direction: column; align-items: stretch; gap: 5px; padding: 8px 5px; }
+    .score-bar { gap: 6px; margin-bottom: 12px; }
+    .score-text { font-size: 0.83em; }
+    .progress-wrap { height: 7px; }
+    .btn-reset { padding: 11px 22px; font-size: 0.88em; width: 100%; }
+    .btn-row { margin-top: 14px; }
+    .congrats { font-size: 0.95em; padding: 14px; }
+    .coming-soon { padding: 30px 16px; }
+    .coming-soon h2 { font-size: 1.1em; }
+    .coming-soon p { font-size: 0.84em; }
+    #drag-ghost { font-size: 0.84em; padding: 9px 14px; }
+  }
+
+  /* ══ PER-EXERCISE TABS ══ */
+  .ex-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    background: var(--bg);
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .ex-tab-btn {
+    flex: 1;
+    padding: 11px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88em;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+    letter-spacing: 0.1px;
+  }
+  .ex-tab-btn:hover:not(.active) {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .ex-tab-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 6px rgba(30,41,59,0.2);
+  }
+  .ex-tab-panel { display:none; }
+  .ex-tab-panel.active { display:block; }
+  .mc-centered { max-width:600px; margin:0 auto; }
+  @media(max-width:768px){
+    .mc-options { gap: 8px; }
+    .mc-opt { min-height: 48px; font-size: 0.9em; padding: 10px 12px; }
+    .mc-item { padding: 14px 14px; margin-bottom: 12px; }
+    .mc-question { font-size: 1em; margin-bottom: 10px; }
+    .mc-centered { padding: 0 4px; }
+  }
+  @media(max-width:480px){
+    .ex-tab-btn { font-size:0.82em; padding:10px 8px; }
+    .mc-options { grid-template-columns: 1fr; gap: 7px; }
+    .mc-opt { min-height: 44px; font-size: 0.88em; padding: 10px 14px; border-radius: 8px; }
+    .mc-item { padding: 12px 12px; margin-bottom: 10px; border-radius: 10px; }
+    .mc-question { font-size: 0.96em; margin-bottom: 9px; }
+    .mc-centered { padding: 0; }
+    .score-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .progress-wrap { width: 100% !important; max-width: 100% !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="drag-ghost"></div>
+
+<header>
+  <h1>Ετυμολογικές Ασκήσεις</h1>
+  <div class="subtitle">Λατινικά Γ΄ Λυκείου &nbsp;|&nbsp; Κείμενα 16–50</div>
+</header>
+
+<!-- ══ NAVIGATION ══ -->
+<div class="nav-wrapper">
+  <div class="nav-label">Επέλεξε Κείμενο</div>
+  <div class="nav-grid" id="nav-grid"></div>
+  <div class="nav-divider"></div>
+  <div class="nav-label" style="margin-top:10px;">Επαναληπτικές Ασκήσεις</div>
+  <div class="nav-grid">
+    <button class="nav-btn has-exercise rev-nav-btn" data-rev="rev-a" onclick="showRev('rev-a')">Επανάληψη Α΄</button>
+    <button class="nav-btn has-exercise rev-nav-btn" data-rev="rev-b" onclick="showRev('rev-b')">Επανάληψη Β΄</button>
+    <button class="nav-btn has-exercise rev-nav-btn" data-rev="rev-c" onclick="showRev('rev-c')">Επανάληψη Γ΄</button>
+  </div>
+  <div class="nav-legend"><span class="dot"></span> Διαθέσιμη άσκηση</div>
+</div>
+
+<!-- ══ COMING SOON ══ -->
+<div class="coming-soon" id="coming-soon">
+  <div class="cs-icon">📚</div>
+  <h2 id="cs-title">Κείμενο —</h2>
+  <p>Η άσκηση για αυτό το κείμενο θα προστεθεί σύντομα.</p>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 16
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-16">
+  <div class="keimeno-box">
+    <h2>Κείμενο 16</h2>
+    Nostri, postquam pila in hostes misērunt, <em>gladiis</em> rem gerunt. Repente post tergum <em>equitatus</em> cernitur; <em>cohortes</em> appropinquant; hostes terga vertunt ac <em>fugiunt</em>; eis equites occurrunt. Fit magna caedes. Sedulius, <em>dux</em> et princeps Lemovīcum, occiditur; dux Arvernōrum <em>vivus</em> in <em>fuga</em> comprehenditur; <em>signa</em> militaria LXXIIII ad Caesarem <em>referuntur</em>; magnus <em>numerus</em> hostium <em>capitur</em> atque <em>interficitur</em>; <em>reliqui</em> ex fuga in civitates discedunt. Postero die ad Caesarem <em>legati</em> mittuntur. Caesar iubet <em>arma</em> tradi ac principes produci. Ipse pro <em>castris</em> consedit; eo duces producuntur. Vercingetorix deditur, arma proiciuntur.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('16','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('16','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-16">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-16">0 / 16</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-16"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div>
+        <div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div>
+        <div class="targets-col" id="targets-16"></div>
+      </div>
+      <div>
+        <div class="dd-col-title">Σύρε το σωστό ομόρριζο</div>
+        <div class="source-pool" id="pool-16"></div>
+      </div>
+    </div>
+    <div class="congrats" id="congrats-16">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('16')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-16">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-16">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-16"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-16"></div>
+        <div class="congrats" id="mc-congrats-16">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('16')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 17
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-17">
+  <div class="keimeno-box">
+    <h2>Κείμενο 17</h2>
+    Magnus <em>timor</em> <em>exercitum</em> occupavit ex <em>vocibus</em> Gallorum ac mercatorum, qui Germanos ingenti <em>magnitudine</em> <em>corporum</em> et incredibili <em>virtute</em> esse praedicābant. Alius aliā de causa discedere cupiebat. Nonnulli <em>pudore</em> adducti remanēbant. Hi neque <em>vultum</em> <em>fingere</em> neque <em>lacrimas</em> tenēre poterant; abditi in <em>tabernaculis</em> aut suum <em>fatum</em> querebantur aut cum <em>familiaribus</em> suis commūne <em>periculum</em> miserabantur. Totis castris testamenta obsignabantur. Horum vocibus ac timore paulātim etiam ii, qui rei <em>militāris</em> perīti habebantur, perturbabantur.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('17','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('17','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-17">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-17">0 / 13</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-17"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div>
+        <div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div>
+        <div class="targets-col" id="targets-17"></div>
+      </div>
+      <div>
+        <div class="dd-col-title">Σύρε το σωστό ομόρριζο</div>
+        <div class="source-pool" id="pool-17"></div>
+      </div>
+    </div>
+    <div class="congrats" id="congrats-17">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('17')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-17">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-17">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-17"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-17"></div>
+        <div class="congrats" id="mc-congrats-17">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('17')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 18
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-18">
+  <div class="keimeno-box">
+    <h2>Κείμενο 18</h2>
+    Hercules boves Geryonis ex Hispania in eum <em>locum</em> adduxisse dicitur, ubi postea Romulus urbem Romam condidit. Prope Tiberim fluvium Hercules boves refecisse <em>fertur</em> et ipse de <em>via</em> fessus ibi dormivisse. Tum Cacus <em>pastor</em>, fretus viribus, boves quosdam in <em>speluncam</em> <em>caudis</em> traxit aversos. Ubi Hercules, e <em>somno</em> excitatus, <em>gregem</em> aspexit et <em>partem</em> abesse sensit, pergit ad proximam speluncam; sed postquam boum vestigia <em>foras</em> versa vidit, confūsus gregem ex loco infesto amovere coepit. Sed boum <em>mugītus</em> ex spelunca audītus Herculem convertit. Tum Cacus, <em>vi</em> prohibere eum conātus, Herculis <em>clavā</em> interficitur.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('18','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('18','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-18">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-18">0 / 13</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-18"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div>
+        <div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div>
+        <div class="targets-col" id="targets-18"></div>
+      </div>
+      <div>
+        <div class="dd-col-title">Σύρε το σωστό ομόρριζο</div>
+        <div class="source-pool" id="pool-18"></div>
+      </div>
+    </div>
+    <div class="congrats" id="congrats-18">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('18')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-18">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-18">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-18"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-18"></div>
+        <div class="congrats" id="mc-congrats-18">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('18')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 19
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-19">
+  <div class="keimeno-box">
+    <h2>Κείμενο 19</h2>
+    Marco Tullio Cicerone et Gaio Antonio consulibus, Lucius Sergius Catilīna, nobilissimi <em>generis</em> vir sed <em>ingenii</em> <em>pravissimi</em>, <em>contra</em> rem publicam coniurāvit. Eum clari quidam sed improbi viri consecuti erant. Catilīna a Cicerone ex urbe expulsus est. Socii eius deprehensi sunt et in <em>carcere</em> <em>strangulāti</em> sunt. Ab Antōnio, altero consule, Catilīna ipse cum <em>exercitu</em> suo, proelio victus, interfectus est. Gaius Sallustius tradit multos etiam <em>milites</em> Romānos in eādem <em>cruentissimā</em> <em>pugnā</em> occīsos esse, multos autem graviter <em>vulnerātos</em> esse.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('19','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('19','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-19">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-19">0 / 12</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-19"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div>
+        <div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div>
+        <div class="targets-col" id="targets-19"></div>
+      </div>
+      <div>
+        <div class="dd-col-title">Σύρε το σωστό ομόρριζο</div>
+        <div class="source-pool" id="pool-19"></div>
+      </div>
+    </div>
+    <div class="congrats" id="congrats-19">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('19')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-19">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-19">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-19"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-19"></div>
+        <div class="congrats" id="mc-congrats-19">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('19')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 20
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-20">
+  <div class="keimeno-box">
+    <h2>Κείμενο 20</h2>
+    Claudius quinquagesimo anno <em>aetatis</em> suae <em>imperium</em> cepit mirabili quodam <em>casu</em>. Exclūsus ab insidiatoribus Caligulae, recesserat in <em>diaetam</em>, cui <em>nomen</em> est Hermaeum. Paulo post <em>rumore</em> caedis exterritus prorepsit ad <em>solarium</em> proximum et inter <em>vela</em> praetenta <em>foribus</em> se abdidit. Discurrens <em>miles</em> <em>pedes</em> eius animadvertit; eum latentem adgnōvit; extractum <em>imperatōrem</em> eum salutāvit. Hinc ad commilitones suos eum adduxit. Ab his in <em>castra</em> delatus est tristis et trepidus, dum obvia <em>turba</em> quasi moritūrum eum miseratur. Postero die Claudius imperātor factus est.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('20','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('20','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-20">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-20">0 / 14</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-20"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div>
+        <div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div>
+        <div class="targets-col" id="targets-20"></div>
+      </div>
+      <div>
+        <div class="dd-col-title">Σύρε το σωστό ομόρριζο</div>
+        <div class="source-pool" id="pool-20"></div>
+      </div>
+    </div>
+    <div class="congrats" id="congrats-20">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('20')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-20">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-20">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-20"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-20"></div>
+        <div class="congrats" id="mc-congrats-20">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('20')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 21
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-21">
+  <div class="keimeno-box">
+    <h2>Κείμενο 21</h2>
+    Brenno duce Galli, apud Alliam flumen delētis <em>legionibus</em> Romanōrum, evertērunt urbem Romam praeter Capitolium, pro quo immensam <em>pecuniam</em> accepērunt. Tum Camillus, qui <em>diu</em> apud Ardeam in <em>exilio</em> fuerat propter Veientanam praedam non aequo iure divisam, absens <em>dictator</em> est factus; is Gallos iam abeuntes <em>secūtus</em> est: quibus interemptis aurum omne recepit. Quod illic appensum civitati <em>nomen</em> dedit: nam Pisaurum <em>dicitur</em>, quod illic aurum pensatum est. Post hoc factum rediit in exilium, unde tamen rogatus reversus est.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('21','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('21','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-21">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-21">0 / 7</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-21"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-21"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-21"></div></div>
+    </div>
+    <div class="congrats" id="congrats-21">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('21')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-21">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-21">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-21"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-21"></div>
+        <div class="congrats" id="mc-congrats-21">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('21')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 22
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-22">
+  <div class="keimeno-box">
+    <h2>Κείμενο 22</h2>
+    Imitemur nostros Brutos, Camillos, Decios, Curios, Fabricios, Scipiones, innumerabiles alios qui hanc rem publicam <em>stabiliverunt</em>; quos equidem in deorum <em>immortalium</em> coetu ac numero repono. Amēmus <em>patriam</em>, pareāmus senatui, <em>consulāmus</em> bonis; praesentes <em>fructus</em> neglegāmus, posteritātis gloriae <em>serviāmus</em>; id esse <em>optimum</em> putemus, quod est <em>rectissimum</em>; speremus quae <em>volumus</em>, sed ferāmus quod acciderit; <em>arbitrēmur</em> denique corpus <em>virorum</em> fortium magnorumque <em>hominum</em> esse mortāle, <em>animi</em> vero motus et virtūtis gloriam sempiternam esse.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('22','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('22','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-22">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-22">0 / 11</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-22"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-22"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-22"></div></div>
+    </div>
+    <div class="congrats" id="congrats-22">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('22')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-22">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-22">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-22"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-22"></div>
+        <div class="congrats" id="mc-congrats-22">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('22')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 23
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-23">
+  <div class="keimeno-box">
+    <h2>Κείμενο 23</h2>
+    Aegrotābat Caecīna Paetus, marītus Arriae, aegrotabat et <em>filius</em>. Filius mortuus est. Huic Arria funus ita paravit, ut ignoraretur a marito; quin immo cum illa cubiculum marīti intraverat, vivere <em>filium</em> simulabat, ac marito persaepe interroganti, quid ageret <em>puer</em>, respondēbat: «Bene quievit, libenter cibum sumpsit». Deinde, cum <em>lacrimae</em> suae, diu cohibitae, vincerent prorumperentque egrediebātur; tum se dolori dabat et paulo post <em>siccis</em> oculis redībat. Scibonianus <em>arma</em> in Illyrico <em>contra</em> Claudium moverat; fuerat Paetus in <em>partibus</em> eius et occīso Scriboniano, Romam <em>trahebatur</em>. Erat ascensūrus <em>navem</em>; Arria <em>milites</em> orābat, ut simul imponerētur. Non impetravit: conduxit <em>piscatoriam</em> naviculam ingentemque navem secūta est.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('23','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('23','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-23">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-23">0 / 12</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-23"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-23"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-23"></div></div>
+    </div>
+    <div class="congrats" id="congrats-23">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('23')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-23">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-23">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-23"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-23"></div>
+        <div class="congrats" id="mc-congrats-23">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('23')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 24
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-24">
+  <div class="keimeno-box">
+    <h2>Κείμενο 24</h2>
+    Cum P. Cornelius Nasīca ad Ennium <em>poetam</em> venisset eique ab ostio quaerenti Ennium ancilla dixisset eum <em>domi</em> non esse, Nasīca sensit illam <em>domini</em> iussu id dixisse et illum intus esse. Accipe nunc quid postea Nasīca fecerit. Paucis post <em>diebus</em> cum Ennius ad Nasīcam venisset et eum a <em>ianua</em> quaereret, exclamāvit Nasīca se domi non esse, etsi domi erat. Tum Ennius indignātus quod Nasīca tam <em>aperte</em> mentiebatur: «Quid?» inquit «Ego non cognosco <em>vocem</em> tuam?» Visne scire quid Nasīca responderit? «<em>Homo</em> es impudens. Ego cum te quaererem, ancillae tuae credidi te domi non esse; tu mihi ipsi non credis?»
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('24','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('24','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-24">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-24">0 / 8</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-24"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-24"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-24"></div></div>
+    </div>
+    <div class="congrats" id="congrats-24">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('24')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-24">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-24">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-24"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-24"></div>
+        <div class="congrats" id="mc-congrats-24">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('24')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 25
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-25">
+  <div class="keimeno-box">
+    <h2>Κείμενο 25</h2>
+    Cato attulit quodam die in curiam <em>ficum</em> praecocem ex Carthagine ostendensque patribus «Interrogo vos» inquit «quando hanc ficum decerptam esse putetis ex <em>arbore</em>». Cum omnes recentem esse dixissent, «Atqui ante tertium diem» inquit «scitote decerptam esse Carthagine. Tam prope a <em>muris</em> habēmus hostem! Itaque cavēte periculum, tutamini <em>patriam</em>. Opibus urbis nolīte <em>confidere</em>. <em>Fiduciam</em>, quae nimia vobis est, deponite. <em>Memento</em> rem publicam in extremo discrimine quondam fuisse!» Statimque sumptum est Punicum bellum tertium, quo Carthago <em>deleta</em> est.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('25','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('25','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-25">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-25">0 / 8</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-25"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-25"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-25"></div></div>
+    </div>
+    <div class="congrats" id="congrats-25">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('25')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-25">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-25">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-25"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-25"></div>
+        <div class="congrats" id="mc-congrats-25">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('25')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 26
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-26">
+  <div class="keimeno-box">
+    <h2>Κείμενο 26</h2>
+    Tristissimus haec tibi <em>scribo</em>: Fundāni nostri <em>filia</em> minor mortua est. Ea puellā nihil umquam festivius, nihil amabilius nec longiore <em>vitā</em> dignius vidi. Nondum annos XIII impleverat, et iam illi anīlis prudentia, matronālis <em>gravitas</em> erat et tamen suavitas <em>puellāris</em>. Ut illa <em>patris</em> <em>cervicibus</em> inhaerēbat! ut nos amīcos paternos et amanter et <em>modeste</em> complectebātur! ut nutrīces, ut <em>paedagōgos</em>, ut praeceptores diligebat! quam <em>studiose</em>, quam intellegenter lectitabat! ut parce ludēbat! Qua illa <em>patientiā</em>, qua etiam <em>constantia</em> novissimam valetudinem tulit!
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('26','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('26','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-26">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-26">0 / 12</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-26"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-26"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-26"></div></div>
+    </div>
+    <div class="congrats" id="congrats-26">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('26')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-26">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-26">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-26"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-26"></div>
+        <div class="congrats" id="mc-congrats-26">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('26')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 27
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-27">
+  <div class="keimeno-box">
+    <h2>Κείμενο 27</h2>
+    Cum Accius ex urbe Roma Tarentum venisset, ubi Pacuvius grandi iam <em>aetate</em> recesserat, devertit ad eum. Accius, qui multo <em>minor</em> natu erat, <em>tragoediam</em> suam, cui «Atreus» <em>nomen</em> est, ei desideranti lēgit. Tum Pacuvius dixit <em>sonora</em> quidem esse et grandia quae scripsisset, sed vidēri tamen ea sibi <em>duriōra</em> et acerbiōra. «Ita est» inquit Accius «ut dicis; neque id me sane paenitet; meliora enim fore spero, quae deinceps scribam. Nam quod in <em>pomis</em> est, idem esse aiunt in <em>ingeniis</em>: quae <em>dura</em> et acerba <em>nascuntur</em>, post fiunt <em>mollia</em> et iucunda; sed quae <em>gignuntur</em> statim vieta et mollia, non matura mox fiunt sed putria».
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('27','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('27','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-27">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-27">0 / 10</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-27"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-27"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-27"></div></div>
+    </div>
+    <div class="congrats" id="congrats-27">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('27')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-27">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-27">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-27"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-27"></div>
+        <div class="congrats" id="mc-congrats-27">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('27')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 28
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-28">
+  <div class="keimeno-box">
+    <h2>Κείμενο 28</h2>
+    Aesōpi nostri Licinus <em>servus</em> tibi notus Romā Athēnas <em>fūgit</em>. Is Athēnis apud Patronem Epicurēum paucos <em>menses</em> pro libero fuit, inde in Asiam abiit. Postea Plato quidam Sardianus, cum eum <em>fugitīvum</em> esse ex Aesopi litteris cognovisset, hominem comprehendit et in <em>custodiam</em> Ephesi tradidit. Tu hominem investīga, quaeso, summaque diligentia vel Romam mitte vel Epheso rediens tecum dedūc. Noli <em>spectāre</em> quanti <em>homo</em> sit. <em>Parvi</em> enim preti est, qui tam <em>nihili</em> est. Sed, propter servi scelus et audaciam, tanto dolōre Aesōpus est adfectus, ut nihil ei gratius <em>possit</em> esse quam recuperatio fugitīvi.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('28','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('28','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-28">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-28">0 / 10</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-28"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-28"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-28"></div></div>
+    </div>
+    <div class="congrats" id="congrats-28">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('28')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-28">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-28">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-28"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-28"></div>
+        <div class="congrats" id="mc-congrats-28">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('28')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 29
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-29">
+  <div class="keimeno-box">
+    <h2>Κείμενο 29</h2>
+    Cum Octavianus post victoriam Actiacam Romam rediret, <em>homo</em> quidam ei occurrit <em>corvum</em> tenens; eum <em>instituerat</em> haec dicere: «Ave, Caesar, victor imperātor». Caesaris multum interfuit corvum emere; itaque viginti milibus sestertium eum emit. Id exemplum sutorem quendam incitavit, ut corvum <em>doceret</em> parem salutationem. Diu <em>operam</em> frustra impendebat; quotiescumque <em>avis</em> non respondebat, sutor dicere solebat «<em>Oleum</em> et operam perdidi». Tandem corvus salutationem <em>didicit</em> et <em>sutor</em>, cupidus pecuniae, eum Caesari attulit. Audītā salutatione Caesar dixit: «Domi satis salutationum talium <em>audio</em>». Tum venit corvo in <em>mentem</em> verborum <em>domini</em> sui: «Oleum et operam perdidi». Ad haec <em>verba</em> Augustus risit emitque avem tanti, quanti nullam adhuc emerat.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('29','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('29','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-29">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-29">0 / 13</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-29"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-29"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-29"></div></div>
+    </div>
+    <div class="congrats" id="congrats-29">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('29')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-29">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-29">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-29"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-29"></div>
+        <div class="congrats" id="mc-congrats-29">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('29')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ΚΕΙΜΕΝΟ 30
+════════════════════════════════════════ -->
+<div class="exercise-wrapper" id="ex-30">
+  <div class="keimeno-box">
+    <h2>Κείμενο 30</h2>
+    Hic vero, iudices, et fuit in Asia et viro fortissimo, patri suo, magno adiumento in periculis, solacio in laboribus, gratulationi in victoria fuit. Et si habet Asia suspicionem quandam <em>luxuriae</em>, Murenam laudare debemus, quod Asiam vidit sed in Asia <em>continenter</em> vixit. Quam ob rem accusatores non Asiae <em>nomen</em> Murēnae obiecērunt, ex quā laus <em>familiae</em>, <em>memoria</em> <em>generis</em>, <em>honos</em> et gloria nomini constituta est, sed aliquod flagitium ac dedecus aut in Asia susceptum aut ex Asia <em>deportātum</em>. Meruisse vero stipendia in eo bello <em>virtūtis</em> fuit; <em>patre</em> <em>imperatore</em> libentissime meruisse pietātis fuit; <em>finem</em> stipendiōrum patris victoriam ac <em>triumphum</em> fuisse felicitātis fuit.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('30','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('30','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-30">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text" id="score-30">0 / 12</span>
+      <div class="progress-wrap"><div class="progress-fill" id="fill-30"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-30"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-30"></div></div>
+    </div>
+    <div class="congrats" id="congrats-30">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('30')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-30">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-30">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-30"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-30"></div>
+        <div class="congrats" id="mc-congrats-30">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('30')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 31 ════ -->
+<div class="exercise-wrapper" id="ex-31">
+  <div class="keimeno-box"><h2>Κείμενο 31</h2>
+    Bello Latīno T. Manlius consul nobili <em>genere</em> natus exercitui Romanorum praefuit. Is cum aliquando castris abīret, edixit ut omnes pugnā abstinērent. Sed paulo post <em>filius</em> eius castra hostium praeterequitavit et a duce hostium his <em>verbis</em> proelio lacessītus est: «Congrediāmur, ut singulāris proelii eventu <em>cernātur</em>, quanto miles Latīnus Romāno <em>virtute</em> antecellat». Tum adulescens, <em>viribus</em> suis confīsus et cupiditāte pugnandi permotus, iniussū consulis in certāmen ruit; et fortior hoste, hastā eum transfixit et <em>armis</em> spoliāvit. Statim hostes <em>fugā</em> salūtem petivērunt. Sed consul, cum in castra revertisset, adulescentem, cuius <em>operā</em> hostes fugāti erant, morte multāvit.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('31','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('31','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-31">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-31">0 / 8</span><div class="progress-wrap"><div class="progress-fill" id="fill-31"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-31"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-31"></div></div>
+    </div>
+    <div class="congrats" id="congrats-31">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('31')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-31">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-31">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-31"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-31"></div>
+        <div class="congrats" id="mc-congrats-31">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('31')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 32 ════ -->
+<div class="exercise-wrapper" id="ex-32">
+  <div class="keimeno-box"><h2>Κείμενο 32</h2>
+    Pleni omnes sunt <em>libri</em>, plenae sapientium <em>voces</em>, plena exemplorum <em>vetustas</em>; quae iacerent in tenebris omnia, nisi litterarum <em>lumen</em> accederet. Quam multas imagines fortissimorum <em>virorum</em> scriptores et Graeci et Latīni nobis <em>reliquerunt</em>! Quas ego, cupidus bene gerendi et <em>administrandi</em> rem publicam, semper mihi proponebam. Colendo et cogitando <em>homines</em> excellentes <em>animum</em> et <em>mentem</em> meam conformabam. Sic enim laudem et honestatem solum expetendo, omnes cruciatus <em>corporis</em> et omnia pericula <em>mortis</em> parvi esse ducendo me pro salute vestra in tot ac tantas dimicationes obicere potui.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('32','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('32','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-32">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-32">0 / 11</span><div class="progress-wrap"><div class="progress-fill" id="fill-32"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-32"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-32"></div></div>
+    </div>
+    <div class="congrats" id="congrats-32">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('32')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-32">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-32">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-32"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-32"></div>
+        <div class="congrats" id="mc-congrats-32">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('32')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 33 ════ -->
+<div class="exercise-wrapper" id="ex-33">
+  <div class="keimeno-box"><h2>Κείμενο 33</h2>
+    Omnia sunt excitanda tibi uni, C. Caesar, quae iacere sentis perculsa atque prostrāta <em>impetu</em> belli ipsīus; constituenda iudicia, revocanda <em>fides</em>, comprimendae <em>libidines</em>, propaganda suboles; omnia quae dilapsa iam diffluxērunt, sevēris <em>legibus</em> vincienda sunt. In tanto <em>civīli</em> bello, in tanto ardōre <em>animōrum</em> et <em>armōrum</em>, quassāta res publica multa perdidit et ornamenta <em>dignitātis</em> et praesidia <em>stabilitātis</em> suae; multaque uterque <em>dux</em> fēcit armātus, quae idem <em>togātus</em> fieri prohibuisset. Quare subveniendum reipublicae est et omnia nunc belli <em>vulnera</em> tibi sananda sunt.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('33','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('33','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-33">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-33">0 / 11</span><div class="progress-wrap"><div class="progress-fill" id="fill-33"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-33"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-33"></div></div>
+    </div>
+    <div class="congrats" id="congrats-33">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('33')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-33">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-33">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-33"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-33"></div>
+        <div class="congrats" id="mc-congrats-33">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('33')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 34 ════ -->
+<div class="exercise-wrapper" id="ex-34">
+  <div class="keimeno-box"><h2>Κείμενο 34</h2>
+    Cum Africanus in Literno esset, complures praedonum duces forte salutatum ad eum venērunt. Tum Scipio, cum se ipsum captum venisse eos existimasset, praesidium <em>domesticorum</em> in tecto conlocavit. Quod ut praedones animadvertērunt, abiectis <em>armis</em> <em>ianuae</em> appropinquaverunt et clara <em>voce</em> Scipioni nuntiavērunt virtūtem eius admiratum se venisse. Haec postquam domestici Scipioni rettulērunt, is fores reserari eosque intromitti iussit. Praedones postes <em>ianuae</em> tamquam sanctum <em>templum</em> venerāti sunt et cupide Scipionis <em>dextram</em> osculati sunt. Cum ante <em>vestibulum</em> <em>dona</em> posuissent, quae <em>homines</em> <em>deis</em> immortalibus consecrare solent, domum revertērunt.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('34','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('34','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-34">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-34">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-34"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-34"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-34"></div></div>
+    </div>
+    <div class="congrats" id="congrats-34">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('34')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-34">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-34">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-34"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-34"></div>
+        <div class="congrats" id="mc-congrats-34">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('34')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 35 ════ -->
+<div class="exercise-wrapper" id="ex-35">
+  <div class="keimeno-box"><h2>Κείμενο 35</h2>
+    Unum fuisse Homero <em>servum</em>, tres Platoni, nullum Zenoni tradunt. Nemo vero eos miserētur, quod infeliciter vixerint. Menenius Agrippa, qui inter <em>patres</em> ac <em>plebem</em> publicae gratiae sequester fuit, aere collato funeratus est. Atilius Rēgulus, cum Poenos in Africa funderet, ad <em>senatum</em> scripsit <em>mercenarium</em> suum discessisse et ab eo desertum esse <em>rus</em>; id senatui publice curāri placuit. Scipionis <em>filiae</em> ex aerario <em>dotem</em> accepērunt, quia nihil illis reliquerat pater. Aequum mehercule erat populum Romanum <em>tributum</em> Scipioni conferre, cum a Carthagine semper tributum ipse exigeret.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('35','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('35','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-35">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-35">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-35"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-35"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-35"></div></div>
+    </div>
+    <div class="congrats" id="congrats-35">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('35')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-35">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-35">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-35"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-35"></div>
+        <div class="congrats" id="mc-congrats-35">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('35')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 36 ════ -->
+<div class="exercise-wrapper" id="ex-36">
+  <div class="keimeno-box"><h2>Κείμενο 36</h2>
+    Manius Curius Dentātus maximā <em>frugalitāte</em> utebatur, quo facilius <em>divitias</em> contemnere posset. Die quodam Samnitium <em>legati</em> ad eum venerunt. Ille se in <em>scamno</em> assidentem apud focum et ex <em>ligneo</em> catillo cenantem eis spectandum praebuit. Samnitium divitias <em>contempsit</em> et Samnītes paupertātem eius mirāti sunt. Nam cum ad eum magnum <em>pondus</em> auri publice missum attulissent, ut eo uterētur, <em>vultum</em> risu solvit et protinus dixit: «Supervacaneae legationis <em>ministri</em>, narrāte Samnitibus Manium Curium malle locupletibus <em>imperare</em> quam ipsum fieri locupletem; et <em>mementote</em> me nec <em>acie</em> vinci nec pecunia corrumpi posse».
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('36','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('36','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-36">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-36">0 / 10</span><div class="progress-wrap"><div class="progress-fill" id="fill-36"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-36"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-36"></div></div>
+    </div>
+    <div class="congrats" id="congrats-36">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('36')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-36">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-36">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-36"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-36"></div>
+        <div class="congrats" id="mc-congrats-36">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('36')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 37 ════ -->
+<div class="exercise-wrapper" id="ex-37">
+  <div class="keimeno-box"><h2>Κείμενο 37</h2>
+    In eum locum res deducta est, ut, nisi qui <em>deus</em> vel <em>casus</em> aliqui subvenerit, salvi esse nequeāmus. Equidem, ut vēni ad urbem, non destiti omnia et sentīre et dicere et facere, quae ad <em>concordiam</em> pertinerent; sed tantus furor omnes invaserat, ut pugnāre cuperent. Omnia sunt misera in <em>bellis</em> civilibus, sed nihil miserius quam ipsa <em>victoria</em>; ea victores <em>ferociores</em> impotentioresque reddit, ut, etiamsi <em>naturā</em> tales non sint, necessitate esse cogantur. Bellorum enim civilium exitus tales sunt semper, ut non solum ea fiant, quae <em>velit</em> victor, sed etiam ut victor <em>obsequatur</em> iis, quorum <em>auxilio</em> victoria parta sit.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('37','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('37','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-37">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-37">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-37"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-37"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-37"></div></div>
+    </div>
+    <div class="congrats" id="congrats-37">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('37')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-37">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-37">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-37"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-37"></div>
+        <div class="congrats" id="mc-congrats-37">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('37')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 38 ════ -->
+<div class="exercise-wrapper" id="ex-38">
+  <div class="keimeno-box"><h2>Κείμενο 38</h2>
+    Caecilia, uxor Metelli, dum more prisco omen nuptiale petit <em>filiae</em> sororis, ipsa fecit omen. Nam in sacello quodam nocte cum sororis filia persedebat expectabatque dum aliqua <em>vox</em> congruens proposito audiretur. Tandem <em>puella</em>, longā <em>morā</em> standi fessa, rogāvit materteram, ut sibi paulisper loco cederet. Tum Caecilia puellae dixit: «ego libenter tibi mea <em>sede</em> cedo». Hoc dictum paulo post res ipsa confirmavit. Nam <em>mortua</em> est Caecilia, quam Metellus, dum <em>vixit</em>, multum <em>amāvit</em>; postea is puellam in <em>matrimonium</em> duxit.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('38','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('38','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-38">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-38">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-38"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-38"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-38"></div></div>
+    </div>
+    <div class="congrats" id="congrats-38">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('38')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-38">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-38">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-38"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-38"></div>
+        <div class="congrats" id="mc-congrats-38">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('38')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 39 ════ -->
+<div class="exercise-wrapper" id="ex-39">
+  <div class="keimeno-box"><h2>Κείμενο 39</h2>
+    Sapientem nec <em>paupertas</em> nec dolor prohibet, nec eae res, quae imperītos avertunt et praecipites agunt. Non ex <em>ebore</em> tantum Phidias sciebat facere <em>simulacra</em>; ex aere quoque faciebat. Si <em>marmor</em> illi obtulisses, si viliorem <em>materiam</em>, fecisset tale, quale ex illa fieri <em>optimum</em> posset. Eōdem <em>modo</em> sapiens virtūtem, si licēbit, in <em>divitiis</em> explicābit, si minus, in paupertāte; si poterit, in <em>patriā</em>, si minus, in <em>exilio</em>; si poterit, imperātor, si minus, <em>miles</em>; si poterit, <em>integer</em>, si minus, debilis.
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('39','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('39','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-39">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-39">0 / 11</span><div class="progress-wrap"><div class="progress-fill" id="fill-39"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-39"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-39"></div></div>
+    </div>
+    <div class="congrats" id="congrats-39">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('39')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-39">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-39">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-39"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-39"></div>
+        <div class="congrats" id="mc-congrats-39">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('39')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 40 ════ -->
+<div class="exercise-wrapper" id="ex-40">
+  <div class="keimeno-box"><h2>Κείμενο 40</h2>
+    Sulla, occupāta urbe, <em>senatum</em> armatus coegerat ut C. Marius quam celerrime hostis iudicarētur. Cuius voluntāti nemo obviam ire audēbat; solus Quintus Mucius Scaevola augur de hac re interrogatus sententiam dicere noluit. Quin etiam cum Sulla minitans ei instaret, dixit is Sullae: «Licet mihi ostendas <em>agmina</em> militum, quibus curiam <em>circumsedisti</em>; licet mortem minitēris, numquam tamen ego hostem iudicabo Marium. Etsi senex et <em>corpore</em> infirmo sum, semper tamen <em>meminero</em> urbem Romam et Italiam a Mario <em>conservātam</em> esse».
+  </div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('40','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('40','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-40">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-40">0 / 6</span><div class="progress-wrap"><div class="progress-fill" id="fill-40"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-40"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-40"></div></div>
+    </div>
+    <div class="congrats" id="congrats-40">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('40')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-40">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-40">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-40"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-40"></div>
+        <div class="congrats" id="mc-congrats-40">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('40')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 41 ════ -->
+<div class="exercise-wrapper" id="ex-41">
+  <div class="keimeno-box"><h2>Κείμενο 41</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('41','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('41','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-41">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-41">0 / 11</span><div class="progress-wrap"><div class="progress-fill" id="fill-41"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-41"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-41"></div></div>
+    </div>
+    <div class="congrats" id="congrats-41">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('41')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-41">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-41">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-41"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-41"></div>
+        <div class="congrats" id="mc-congrats-41">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('41')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 42 ════ -->
+<div class="exercise-wrapper" id="ex-42">
+  <div class="keimeno-box"><h2>Κείμενο 42</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('42','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('42','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-42">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-42">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-42"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-42"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-42"></div></div>
+    </div>
+    <div class="congrats" id="congrats-42">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('42')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-42">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-42">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-42"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-42"></div>
+        <div class="congrats" id="mc-congrats-42">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('42')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 43 ════ -->
+<div class="exercise-wrapper" id="ex-43">
+  <div class="keimeno-box"><h2>Κείμενο 43</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('43','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('43','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-43">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-43">0 / 14</span><div class="progress-wrap"><div class="progress-fill" id="fill-43"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-43"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-43"></div></div>
+    </div>
+    <div class="congrats" id="congrats-43">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('43')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-43">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-43">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-43"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-43"></div>
+        <div class="congrats" id="mc-congrats-43">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('43')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 44 ════ -->
+<div class="exercise-wrapper" id="ex-44">
+  <div class="keimeno-box"><h2>Κείμενο 44</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('44','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('44','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-44">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-44">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-44"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-44"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-44"></div></div>
+    </div>
+    <div class="congrats" id="congrats-44">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('44')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-44">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-44">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-44"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-44"></div>
+        <div class="congrats" id="mc-congrats-44">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('44')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 45 ════ -->
+<div class="exercise-wrapper" id="ex-45">
+  <div class="keimeno-box"><h2>Κείμενο 45</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('45','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('45','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-45">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-45">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-45"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-45"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-45"></div></div>
+    </div>
+    <div class="congrats" id="congrats-45">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('45')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-45">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-45">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-45"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-45"></div>
+        <div class="congrats" id="mc-congrats-45">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('45')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 46 ════ -->
+<div class="exercise-wrapper" id="ex-46">
+  <div class="keimeno-box"><h2>Κείμενο 46</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('46','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('46','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-46">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-46">0 / 11</span><div class="progress-wrap"><div class="progress-fill" id="fill-46"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-46"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-46"></div></div>
+    </div>
+    <div class="congrats" id="congrats-46">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('46')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-46">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-46">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-46"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-46"></div>
+        <div class="congrats" id="mc-congrats-46">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('46')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 47 ════ -->
+<div class="exercise-wrapper" id="ex-47">
+  <div class="keimeno-box"><h2>Κείμενο 47</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('47','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('47','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-47">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-47">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-47"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-47"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-47"></div></div>
+    </div>
+    <div class="congrats" id="congrats-47">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('47')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-47">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-47">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-47"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-47"></div>
+        <div class="congrats" id="mc-congrats-47">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('47')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 48 ════ -->
+<div class="exercise-wrapper" id="ex-48">
+  <div class="keimeno-box"><h2>Κείμενο 48</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('48','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('48','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-48">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-48">0 / 10</span><div class="progress-wrap"><div class="progress-fill" id="fill-48"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-48"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-48"></div></div>
+    </div>
+    <div class="congrats" id="congrats-48">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('48')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-48">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-48">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-48"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-48"></div>
+        <div class="congrats" id="mc-congrats-48">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('48')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 49 ════ -->
+<div class="exercise-wrapper" id="ex-49">
+  <div class="keimeno-box"><h2>Κείμενο 49</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('49','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('49','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-49">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-49">0 / 10</span><div class="progress-wrap"><div class="progress-fill" id="fill-49"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-49"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-49"></div></div>
+    </div>
+    <div class="congrats" id="congrats-49">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('49')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-49">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-49">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-49"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-49"></div>
+        <div class="congrats" id="mc-congrats-49">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('49')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΚΕΙΜΕΝΟ 50 ════ -->
+<div class="exercise-wrapper" id="ex-50">
+  <div class="keimeno-box"><h2>Κείμενο 50</h2></div>
+    <div class="section-card">
+    <div class="ex-tabs">
+      <button class="ex-tab-btn active" onclick="switchExTab('50','dnd')">Drag &amp; Drop</button>
+      <button class="ex-tab-btn" onclick="switchExTab('50','mc')">Πολλαπλής Επιλογής</button>
+    </div>
+    <div class="ex-tab-panel active" id="tab-dnd-50">
+    <div class="section-title">Αντιστοίχισε τις λέξεις <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar"><span class="score-text" id="score-50">0 / 9</span><div class="progress-wrap"><div class="progress-fill" id="fill-50"></div></div></div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη (από το κείμενο)</div><div class="targets-col" id="targets-50"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="pool-50"></div></div>
+    </div>
+    <div class="congrats" id="congrats-50">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetEx('50')">Επανεκκίνηση</button></div>
+      </div>
+    <div class="ex-tab-panel" id="tab-mc-50">
+      <div class="mc-centered">
+        <div class="section-desc" style="text-align:center;">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη.</div>
+        <div class="score-bar" style="justify-content:center;">
+          <span class="score-text" id="mc-score-50">0 / ?</span>
+          <div class="progress-wrap" style="max-width:300px;"><div class="progress-fill" id="mc-fill-50"></div></div>
+        </div>
+        <div class="mc-list" id="mc-list-50"></div>
+        <div class="congrats" id="mc-congrats-50">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+        <div class="btn-row"><button class="btn-reset" onclick="resetMC('50')">Επανεκκίνηση</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ΕΠΑΝΑΛΗΨΗ Α΄ ════ -->
+<div class="exercise-wrapper" id="ex-rev-a">
+  <div class="section-card">
+    <div class="section-title">Επανάληψη Α΄ — Αντιστοίχισε <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Κείμενα 16–27. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text review-score-text" id="rscore-a">0 / 20</span>
+      <div class="progress-wrap"><div class="progress-fill" id="rfill-a"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη</div><div class="targets-col" id="rtargets-a"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="rpool-a"></div></div>
+    </div>
+    <div class="congrats review-congrats" id="rcongrats-a">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetReview('rev-panel-a','dnd',REV_A)">Επανεκκίνηση</button></div>
+  </div>
+</div>
+
+<!-- ════ ΕΠΑΝΑΛΗΨΗ Β΄ ════ -->
+<div class="exercise-wrapper" id="ex-rev-b">
+  <div class="section-card">
+    <div class="section-title">Επανάληψη Β΄ — Πολλαπλής Επιλογής <span class="badge">Multiple Choice</span></div>
+    <div class="section-desc">Επέλεξε το σωστό ελληνικό ομόρριζο για κάθε λατινική λέξη. Κείμενα 28–39.</div>
+    <div class="score-bar">
+      <span class="score-text review-score-text" id="rscore-b">0 / 20</span>
+      <div class="progress-wrap"><div class="progress-fill" id="rfill-b"></div></div>
+    </div>
+    <div class="mc-list" id="rmc-b"></div>
+    <div class="congrats review-congrats" id="rcongrats-b">Μπράβο! Όλες οι απαντήσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetReview('rev-panel-b','mc',REV_B)">Επανεκκίνηση</button></div>
+  </div>
+</div>
+
+<!-- ════ ΕΠΑΝΑΛΗΨΗ Γ΄ ════ -->
+<div class="exercise-wrapper" id="ex-rev-c">
+  <div class="section-card">
+    <div class="section-title">Επανάληψη Γ΄ — Αντιστοίχισε <span class="badge">Drag &amp; Drop</span></div>
+    <div class="section-desc">Σύρε κάθε ελληνικό ομόρριζο στη σωστή λατινική λέξη. Κείμενα 40–50. Προσοχή — κάποιες λέξεις περισσεύουν!</div>
+    <div class="score-bar">
+      <span class="score-text review-score-text" id="rscore-c">0 / 20</span>
+      <div class="progress-wrap"><div class="progress-fill" id="rfill-c"></div></div>
+    </div>
+    <div class="dd-layout">
+      <div><div class="dd-col-title">Λατινική λέξη</div><div class="targets-col" id="rtargets-c"></div></div>
+      <div><div class="dd-col-title">Σύρε το σωστό ομόρριζο</div><div class="source-pool" id="rpool-c"></div></div>
+    </div>
+    <div class="congrats review-congrats" id="rcongrats-c">Μπράβο! Όλες οι αντιστοιχίσεις είναι σωστές!</div>
+    <div class="btn-row"><button class="btn-reset" onclick="resetReview('rev-panel-c','dnd',REV_C)">Επανεκκίνηση</button></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// DATA — targets per exercise
+// Κάθε entry: { lat, correct, distractors[] }
+// distractors = ομόρριζα ΑΛΛΩΝ λέξεων του ΙΔΙΟΥ κειμένου
+// ══════════════════════════════════════════════════════════
+const DATA = {
+  '16': [
+    { lat:'gladiis',     correct:'γλαδιόλα',      distractors:['σινιάλο','λεγεώνα'] },
+    { lat:'equitatus',   correct:'ιππασία',        distractors:['εγκαταλείπω','νούμερο'] },
+    { lat:'cohortes',    correct:'χορταίνω',       distractors:['κριτής','φορά'] },
+    { lat:'fugiunt',     correct:'φυγάς',          distractors:['βίος','κάστρο'] },
+    { lat:'dux',         correct:'δούκας',         distractors:['ιππασία','μιλιταρισμός'] },
+    { lat:'vivus',       correct:'βίος',           distractors:['φυγάς','κουαρτέτο'] },
+    { lat:'fuga',        correct:'φεύγω',          distractors:['τόλμη','φύση'] },
+    { lat:'signa',       correct:'σινιάλο',        distractors:['γλαδιόλα','χορταίνω'] },
+    { lat:'referuntur',  correct:'φέρω',           distractors:['δούκας','φεύγω'] },
+    { lat:'numerus',     correct:'νούμερο',        distractors:['κουαρτέτο','αρματολός'] },
+    { lat:'capitur',     correct:'κάπτω',          distractors:['κριτής','φέρω'] },
+    { lat:'interficitur',correct:'φύση',           distractors:['φεύγω','σινιάλο'] },
+    { lat:'reliqui',     correct:'υπόλοιπο',       distractors:['εβδομήντα','νούμερο'] },
+    { lat:'legati',      correct:'λεγεώνα',        distractors:['υπόλοιπο','δούκας'] },
+    { lat:'arma',        correct:'αρματολός',      distractors:['φέρω','κάπτω'] },
+    { lat:'castris',     correct:'κάστρο',         distractors:['βίος','ιππασία'] },
+  ],
+  '17': [
+    { lat:'exercitum',   correct:'αυτάρκης',       distractors:['μιλιταρισμός','φαμίλια'] },
+    { lat:'vocibus',     correct:'έπος',           distractors:['φήμη','γένος'] },
+    { lat:'magnitudine', correct:'μεγάλος',        distractors:['αυτάρκης','τείχος'] },
+    { lat:'corporum',    correct:'κορπορατισμός',  distractors:['μεγάλος','δάκρυ'] },
+    { lat:'virtute',     correct:'βιρτουόζος',     distractors:['κορπορατισμός','ταβέρνα'] },
+    { lat:'pudore',      correct:'παιάνας',        distractors:['φαμίλια','βιρτουόζος'] },
+    { lat:'fingere',     correct:'φιγούρα',        distractors:['παιάνας','τείνω'] },
+    { lat:'lacrimas',    correct:'δάκρυ',          distractors:['φιγούρα','μιζέρια'] },
+    { lat:'tabernaculis',correct:'ταβέρνα',        distractors:['δάκρυ','κομμουνισμός'] },
+    { lat:'fatum',       correct:'φήμη',           distractors:['έπος','ταβέρνα'] },
+    { lat:'familiaribus',correct:'φαμίλια',        distractors:['φήμη','βιρτουόζος'] },
+    { lat:'periculum',   correct:'πειρατής',       distractors:['φαμίλια','τείνω'] },
+    { lat:'militaris',   correct:'μιλιταρισμός',   distractors:['κορπορατισμός','αυτάρκης'] },
+  ],
+  '18': [
+    { lat:'locum',       correct:'στήλη',          distractors:['σπηλιά','ιδέα'] },
+    { lat:'fertur',      correct:'φέρω',           distractors:['στήλη','βόδι'] },
+    { lat:'via',         correct:'όχημα',          distractors:['φέρω','θύρα'] },
+    { lat:'pastor',      correct:'ποιμένας',       distractors:['όχημα','αγορά'] },
+    { lat:'speluncam',   correct:'σπηλιά',         distractors:['ποιμένας','ύπνος'] },
+    { lat:'caudis',      correct:'κόντα',          distractors:['σπηλιά','φέρω'] },
+    { lat:'somno',       correct:'ύπνος',          distractors:['κόντα','σύγχυση'] },
+    { lat:'gregem',      correct:'αγορά',          distractors:['ύπνος','ποιμένας'] },
+    { lat:'partem',      correct:'πάρτη',          distractors:['αγορά','στήλη'] },
+    { lat:'foras',       correct:'θύρα',           distractors:['πάρτη','ιδέα'] },
+    { lat:'mugitus',     correct:'βόδι',           distractors:['θύρα','κόντα'] },
+    { lat:'vi',          correct:'ίνα',            distractors:['βόδι','αγορά'] },
+    { lat:'clava',       correct:'κλάδος',         distractors:['ίνα','σπηλιά'] },
+  ],
+  '19': [
+    { lat:'generis',     correct:'γένεση',         distractors:['τσίρκο','κόντρα'] },
+    { lat:'ingenii',     correct:'γενικός',        distractors:['γένεση','αυτάρκης'] },
+    { lat:'pravissimi',  correct:'μπράβος',        distractors:['γενικός','κρέας'] },
+    { lat:'contra',      correct:'κόντρα',         distractors:['μπράβος','ουλή'] },
+    { lat:'carcere',     correct:'τσίρκο',         distractors:['κόντρα','πυγμή'] },
+    { lat:'strangulati', correct:'στραγγαλίζω',    distractors:['τσίρκο','γένεση'] },
+    { lat:'exercitu',    correct:'αυτάρκης',       distractors:['στραγγαλίζω','μιλιταρισμός'] },
+    { lat:'milites',     correct:'μιλιταρισμός',   distractors:['αυτάρκης','στραγγαλίζω'] },
+    { lat:'cruentissima',correct:'κρέας',          distractors:['μιλιταρισμός','πυγμή'] },
+    { lat:'pugna',       correct:'πυγμή',          distractors:['κρέας','μπράβος'] },
+    { lat:'vulneratos',  correct:'ουλή',           distractors:['πυγμή','τσίρκο'] },
+    { lat:'milites',     correct:'μιλιταρισμός',   distractors:['αυτάρκης','ουλή'] },
+  ],
+  '20': [
+    { lat:'aetatis',     correct:'αιώνας',         distractors:['δίαιτα','ήλιος'] },
+    { lat:'imperium',    correct:'ιμπεριαλισμός',  distractors:['αιώνας','κουρσάρος'] },
+    { lat:'casu',        correct:'κάζο',           distractors:['ιμπεριαλισμός','ήλιος'] },
+    { lat:'diaetam',     correct:'δίαιτα',         distractors:['κάζο','βέλο'] },
+    { lat:'nomen',       correct:'όνομα',          distractors:['δίαιτα','μίζερος'] },
+    { lat:'rumore',      correct:'ωρύομαι',        distractors:['όνομα','τούρμπο'] },
+    { lat:'solarium',    correct:'ήλιος',          distractors:['ωρύομαι','κάζο'] },
+    { lat:'vela',        correct:'βέλο',           distractors:['ήλιος','αιώνας'] },
+    { lat:'foribus',     correct:'θύρα',           distractors:['βέλο','όνομα'] },
+    { lat:'miles',       correct:'μιλιταρισμός',   distractors:['θύρα','κάζο'] },
+    { lat:'pedes',       correct:'πόδι',           distractors:['μιλιταρισμός','τούρμπο'] },
+    { lat:'imperatore',  correct:'ιμπεριαλιστής',  distractors:['πόδι','βέλο'] },
+    { lat:'castra',      correct:'κάστρο',         distractors:['ιμπεριαλιστής','αιώνας'] },
+    { lat:'turba',       correct:'τούρμπο',        distractors:['κάστρο','μίζερος'] },
+  ],
+  '21': [
+    { lat:'legionibus',  correct:'λεγεώνα',        distractors:['δούκας','σάλτο'] },
+    { lat:'diu',         correct:'Δίας',           distractors:['λεγεώνα','όνομα'] },
+    { lat:'exilio',      correct:'σάλτο',          distractors:['Δίας','δούκας'] },
+    { lat:'dictator',    correct:'δικτάτορας',     distractors:['σάλτο','επόμενος'] },
+    { lat:'secutus',     correct:'επόμενος',       distractors:['δικτάτορας','όνομα'] },
+    { lat:'nomen',       correct:'όνομα',          distractors:['επόμενος','Δίας'] },
+    { lat:'dicitur',     correct:'δείχνω',         distractors:['όνομα','λεγεώνα'] },
+  ],
+  '22': [
+    { lat:'stabiliverunt', correct:'σταθερός',     distractors:['πατρίδα','φρούτο'] },
+    { lat:'immortalium',   correct:'μαρασμός',     distractors:['σταθερός','ουμανισμός'] },
+    { lat:'patriam',       correct:'πατρίδα',      distractors:['μαρασμός','σέρβις'] },
+    { lat:'fructus',       correct:'φρούτο',       distractors:['πατρίδα','μοτέρ'] },
+    { lat:'serviamus',     correct:'σέρβις',       distractors:['φρούτο','οπτιμιστής'] },
+    { lat:'optimum',       correct:'οπτιμιστής',   distractors:['σέρβις','ουμανισμός'] },
+    { lat:'rectissimum',   correct:'όρεξη',        distractors:['οπτιμιστής','σταθερός'] },
+    { lat:'volumus',       correct:'βούληση',      distractors:['όρεξη','μαρασμός'] },
+    { lat:'hominum',       correct:'ουμανισμός',   distractors:['βούληση','πατρίδα'] },
+    { lat:'animi',         correct:'άνεμος',       distractors:['ουμανισμός','φρούτο'] },
+    { lat:'virtutis',      correct:'βιρτουόζος',   distractors:['άνεμος','σέρβις'] },
+  ],
+  '23': [
+    { lat:'filius',        correct:'θηλάζω',       distractors:['δάκρυ','ναύτης'] },
+    { lat:'puer',          correct:'παιδί',        distractors:['θηλάζω','τρακτέρ'] },
+    { lat:'lacrimas',      correct:'δάκρυ',        distractors:['παιδί','πισίνα'] },
+    { lat:'siccis',        correct:'σέκος',        distractors:['δάκρυ','κόντρα'] },
+    { lat:'arma',          correct:'αρματολός',    distractors:['σέκος','τρακτέρ'] },
+    { lat:'contra',        correct:'κόντρα',       distractors:['αρματολός','ναύτης'] },
+    { lat:'partibus',      correct:'πάρτη',        distractors:['κόντρα','παιδί'] },
+    { lat:'trahebatur',    correct:'τρακτέρ',      distractors:['πάρτη','δάκρυ'] },
+    { lat:'navem',         correct:'ναύτης',       distractors:['τρακτέρ','σέκος'] },
+    { lat:'milites',       correct:'μιλιταρισμός', distractors:['ναύτης','αρματολός'] },
+    { lat:'piscatoriam',   correct:'πισίνα',       distractors:['μιλιταρισμός','πάρτη'] },
+    { lat:'oculos',        correct:'οφθαλμός',     distractors:['πισίνα','θηλάζω'] },
+  ],
+  '24': [
+    { lat:'poetam',        correct:'ποιητής',      distractors:['δόμος','Ιανουάριος'] },
+    { lat:'domi',          correct:'δόμος',        distractors:['ποιητής','εγώ'] },
+    { lat:'domini',        correct:'δεσπότης',     distractors:['δόμος','έπος'] },
+    { lat:'diebus',        correct:'Δίας',         distractors:['δεσπότης','εγώ'] },
+    { lat:'ianua',         correct:'Ιανουάριος',   distractors:['Δίας','ποιητής'] },
+    { lat:'aperte',        correct:'αβέρτος',      distractors:['Ιανουάριος','δόμος'] },
+    { lat:'vocem',         correct:'έπος',         distractors:['αβέρτος','Δίας'] },
+    { lat:'homo',          correct:'ουμανισμός',   distractors:['έπος','δεσπότης'] },
+  ],
+  '25': [
+    { lat:'ficum',         correct:'σύκο',         distractors:['πατρίδα','μνήμη'] },
+    { lat:'arbore',        correct:'άλμπουρο',     distractors:['σύκο','πίστη'] },
+    { lat:'muris',         correct:'μουράγιο',     distractors:['άλμπουρο','δηλητήριο'] },
+    { lat:'patriam',       correct:'πατρίδα',      distractors:['μουράγιο','σύκο'] },
+    { lat:'confidere',     correct:'πίστη',        distractors:['πατρίδα','άλμπουρο'] },
+    { lat:'fiduciam',      correct:'μπέσα',        distractors:['πίστη','μνήμη'] },
+    { lat:'memento',       correct:'μνήμη',        distractors:['μπέσα','μουράγιο'] },
+    { lat:'deleta',        correct:'δηλητήριο',    distractors:['μνήμη','πατρίδα'] },
+  ],
+  '26': [
+    { lat:'scribo',        correct:'σκαρίφημα',    distractors:['βαρύτητα','παιδαγωγός'] },
+    { lat:'filia',         correct:'θηλή',         distractors:['σκαρίφημα','ηδονή'] },
+    { lat:'vita',          correct:'βίος',         distractors:['θηλή','φεστιβάλ'] },
+    { lat:'gravitas',      correct:'βαρύτητα',     distractors:['βίος','πασιέντσα'] },
+    { lat:'puellaris',     correct:'παιδί',        distractors:['βαρύτητα','μόδα'] },
+    { lat:'patris',        correct:'πατέρας',      distractors:['παιδί','σκαρίφημα'] },
+    { lat:'cervicibus',    correct:'κρανίο',       distractors:['πατέρας','στούντιο'] },
+    { lat:'modeste',       correct:'μόδα',         distractors:['κρανίο','βαρύτητα'] },
+    { lat:'paedagogos',    correct:'παιδαγωγός',   distractors:['μόδα','θηλή'] },
+    { lat:'studiose',      correct:'στούντιο',     distractors:['παιδαγωγός','βίος'] },
+    { lat:'patientia',     correct:'πασιέντσα',    distractors:['στούντιο','κρανίο'] },
+    { lat:'constantia',    correct:'Κωνσταντίνος', distractors:['πασιέντσα','πατέρας'] },
+  ],
+  '27': [
+    { lat:'aetate',        correct:'αιώνας',       distractors:['τραγωδία','μύλος'] },
+    { lat:'minor',         correct:'μινιμαλισμός', distractors:['αιώνας','σονάτα'] },
+    { lat:'tragoediam',    correct:'τραγωδία',     distractors:['μινιμαλισμός','γέννηση'] },
+    { lat:'nomen',         correct:'όνομα',        distractors:['τραγωδία','ντούρος'] },
+    { lat:'sonora',        correct:'σονάτα',       distractors:['όνομα','αιώνας'] },
+    { lat:'pomis',         correct:'πόμολο',       distractors:['σονάτα','μύλος'] },
+    { lat:'ingeniis',      correct:'γίνομαι',      distractors:['πόμολο','γέννηση'] },
+    { lat:'nascuntur',     correct:'γέννηση',      distractors:['γίνομαι','ντούρος'] },
+    { lat:'mollia',        correct:'μύλος',        distractors:['γέννηση','μινιμαλισμός'] },
+    { lat:'gignuntur',     correct:'γίγνομαι',     distractors:['μύλος','σονάτα'] },
+  ],
+  '28': [
+    { lat:'servus',        correct:'σερβιτόρος',   distractors:['φυγάς','νιχιλισμός'] },
+    { lat:'fugit',         correct:'φυγάς',        distractors:['σερβιτόρος','κουστούμι'] },
+    { lat:'menses',        correct:'μήνας',        distractors:['φυγάς','δεσπότης'] },
+    { lat:'fugitivum',     correct:'φεύγω',        distractors:['μήνας','σούμα'] },
+    { lat:'custodiam',     correct:'κουστωδία',    distractors:['φεύγω','γνωστός'] },
+    { lat:'spectare',      correct:'σπέκουλα',     distractors:['κουστωδία','μήνας'] },
+    { lat:'homo',          correct:'ουμανισμός',   distractors:['σπέκουλα','νιχιλισμός'] },
+    { lat:'parvi',         correct:'παιδί',        distractors:['ουμανισμός','δεσπότης'] },
+    { lat:'nihili',        correct:'νιχιλισμός',   distractors:['παιδί','σερβιτόρος'] },
+    { lat:'possit',        correct:'δεσπότης',     distractors:['νιχιλισμός','φεύγω'] },
+  ],
+  '29': [
+    { lat:'homo',          correct:'ουμανισμός',   distractors:['κόρακας','κοστούμι'] },
+    { lat:'corvum',        correct:'κόρακας',      distractors:['ουμανισμός','αετός'] },
+    { lat:'instituerat',   correct:'ινστιτούτο',   distractors:['κόρακας','δόγμα'] },
+    { lat:'doceret',       correct:'δόγμα',        distractors:['ινστιτούτο','έλαιο'] },
+    { lat:'operam',        correct:'όπερα',        distractors:['δόγμα','ρήμα'] },
+    { lat:'avis',          correct:'αετός',        distractors:['όπερα','κόρακας'] },
+    { lat:'oleum',         correct:'έλαιο',        distractors:['αετός','μνήμη'] },
+    { lat:'didicit',       correct:'διδάσκω',      distractors:['έλαιο','ρήμα'] },
+    { lat:'sutor',         correct:'κοστούμι',     distractors:['διδάσκω','ουμανισμός'] },
+    { lat:'audio',         correct:'αισθάνομαι',   distractors:['κοστούμι','δόμος'] },
+    { lat:'mentem',        correct:'μνήμη',        distractors:['αισθάνομαι','δόγμα'] },
+    { lat:'domini',        correct:'δόμος',        distractors:['μνήμη','ινστιτούτο'] },
+    { lat:'verba',         correct:'ρήμα',         distractors:['δόμος','αετός'] },
+  ],
+  '31': [
+    { lat:'genere',        correct:'γένεση',       distractors:['ρήμα','πτήση'] },
+    { lat:'filius',        correct:'θηλάζω',       distractors:['γένεση','ιππασία'] },
+    { lat:'verbis',        correct:'ρήμα',         distractors:['θηλάζω','κριτής'] },
+    { lat:'cernatur',      correct:'κριτής',       distractors:['ρήμα','φυγάς'] },
+    { lat:'virtute',       correct:'βιρτουόζος',   distractors:['κριτής','όπερα'] },
+    { lat:'armis',         correct:'αρματολός',    distractors:['βιρτουόζος','φυγάς'] },
+    { lat:'fuga',          correct:'φυγάς',        distractors:['αρματολός','ιππασία'] },
+    { lat:'opera',         correct:'όπερα',        distractors:['φυγάς','γένεση'] },
+  ],
+  '32': [
+    { lat:'libri',         correct:'λιμπρέτο',     distractors:['έπος','μνήμη'] },
+    { lat:'voces',         correct:'έπος',         distractors:['λιμπρέτο','σόλο'] },
+    { lat:'vetustas',      correct:'βετεράνος',    distractors:['έπος','λευκός'] },
+    { lat:'lumen',         correct:'λευκός',       distractors:['βετεράνος','μνήμη'] },
+    { lat:'reliquerunt',   correct:'εγκαταλείπω',  distractors:['λευκός','ουμανισμός'] },
+    { lat:'administrandi', correct:'μινιμαλισμός', distractors:['εγκαταλείπω','άνεμος'] },
+    { lat:'homines',       correct:'ουμανισμός',   distractors:['μινιμαλισμός','σόλο'] },
+    { lat:'animum',        correct:'άνεμος',       distractors:['ουμανισμός','λιμπρέτο'] },
+    { lat:'mentem',        correct:'μνήμη',        distractors:['άνεμος','βετεράνος'] },
+    { lat:'corporis',      correct:'κορπορατισμός',distractors:['μνήμη','εγκαταλείπω'] },
+    { lat:'mortis',        correct:'μαρασμός',     distractors:['κορπορατισμός','άνεμος'] },
+  ],
+  '33': [
+    { lat:'impetu',        correct:'πτήση',        distractors:['άνεμος','στέγη'] },
+    { lat:'fides',         correct:'πίστη',        distractors:['πτήση','λίμπιντο'] },
+    { lat:'libidines',     correct:'λίμπιντο',     distractors:['πίστη','ουλή'] },
+    { lat:'legibus',       correct:'λόγος',        distractors:['λίμπιντο','κίνηση'] },
+    { lat:'civili',        correct:'κείμενο',      distractors:['λόγος','δούκας'] },
+    { lat:'animorum',      correct:'άνεμος',       distractors:['κείμενο','πίστη'] },
+    { lat:'armorum',       correct:'αρματολός',    distractors:['άνεμος','στέγη'] },
+    { lat:'dignitatis',    correct:'δόξα',         distractors:['αρματολός','κίνηση'] },
+    { lat:'stabilitatis',  correct:'σταθερός',     distractors:['δόξα','ουλή'] },
+    { lat:'togatus',       correct:'στέγη',        distractors:['σταθερός','λόγος'] },
+    { lat:'vulnera',       correct:'ουλή',         distractors:['στέγη','δούκας'] },
+  ],
+  '34': [
+    { lat:'domesticorum',  correct:'δόμος',        distractors:['Ιανουάριος','βεστιάριο'] },
+    { lat:'armis',         correct:'αρματολός',    distractors:['δόμος','δώρο'] },
+    { lat:'ianuae',        correct:'Ιανουάριος',   distractors:['αρματολός','δεξιός'] },
+    { lat:'voce',          correct:'έπος',         distractors:['Ιανουάριος','ουμανισμός'] },
+    { lat:'templum',       correct:'τέμπλο',       distractors:['έπος','δώρο'] },
+    { lat:'dextram',       correct:'δεξιός',       distractors:['τέμπλο','βεστιάριο'] },
+    { lat:'vestibulum',    correct:'βεστιάριο',    distractors:['δεξιός','δόμος'] },
+    { lat:'dona',          correct:'δώρο',         distractors:['βεστιάριο','τέμπλο'] },
+    { lat:'deis',          correct:'Δίας',         distractors:['δώρο','έπος'] },
+  ],
+  '35': [
+    { lat:'servum',        correct:'σερβιτόρος',   distractors:['πατέρας','τριπλός'] },
+    { lat:'patres',        correct:'πατέρας',      distractors:['σερβιτόρος','ρουστίκ'] },
+    { lat:'plebem',        correct:'πληβείος',     distractors:['πατέρας','σκαρίφημα'] },
+    { lat:'senatum',       correct:'σενιόρ',       distractors:['πληβείος','επόμενος'] },
+    { lat:'mercenarium',   correct:'μερκαντιλισμός',distractors:['σενιόρ','τριπλός'] },
+    { lat:'rus',           correct:'ρουστίκ',      distractors:['μερκαντιλισμός','πληβείος'] },
+    { lat:'filiae',        correct:'θηλή',         distractors:['ρουστίκ','σενιόρ'] },
+    { lat:'dotem',         correct:'δόση',         distractors:['θηλή','σκαρίφημα'] },
+    { lat:'tributum',      correct:'τριπλός',      distractors:['δόση','πατέρας'] },
+  ],
+  '36': [
+    { lat:'frugalitate',   correct:'φρούτο',       distractors:['Δίας','ακμή'] },
+    { lat:'divitias',      correct:'Δίας',         distractors:['φρούτο','λεγεώνα'] },
+    { lat:'legati',        correct:'λεγεώνα',      distractors:['Δίας','μνήμη'] },
+    { lat:'scamno',        correct:'σκαμνί',       distractors:['λεγεώνα','μιλιταρισμός'] },
+    { lat:'ligneo',        correct:'επιλέγω',      distractors:['σκαμνί','ακμή'] },
+    { lat:'contempsit',    correct:'τόμος',        distractors:['επιλέγω','φρούτο'] },
+    { lat:'ministri',      correct:'μινιατούρα',   distractors:['τόμος','σκαμνί'] },
+    { lat:'imperare',      correct:'ιμπεριαλισμός',distractors:['μινιατούρα','λεγεώνα'] },
+    { lat:'mementote',     correct:'μνήμη',        distractors:['ιμπεριαλισμός','τόμος'] },
+    { lat:'acie',          correct:'ακμή',         distractors:['μνήμη','Δίας'] },
+  ],
+  '37': [
+    { lat:'deus',          correct:'Δίας',         distractors:['κάζο','καρδιά'] },
+    { lat:'casus',         correct:'κάζο',         distractors:['Δίας','γέννηση'] },
+    { lat:'concordiam',    correct:'καρδιά',       distractors:['κάζο','θηρίο'] },
+    { lat:'natura',        correct:'γέννηση',      distractors:['καρδιά','μιζέρια'] },
+    { lat:'ferociores',    correct:'θηρίο',        distractors:['γέννηση','βαίνω'] },
+    { lat:'velit',         correct:'βούληση',      distractors:['θηρίο','αύξηση'] },
+    { lat:'obsequatur',    correct:'επόμενος',     distractors:['βούληση','καρδιά'] },
+    { lat:'auxilio',       correct:'αύξηση',       distractors:['επόμενος','Δίας'] },
+    { lat:'bellis',        correct:'ρέμπελος',     distractors:['αύξηση','κάζο'] },
+  ],
+  '38': [
+    { lat:'filiae',        correct:'θηλή',         distractors:['έδρα','νύφη'] },
+    { lat:'vox',           correct:'έπος',         distractors:['θηλή','βίος'] },
+    { lat:'puella',        correct:'παιδί',        distractors:['έπος','μαρασμός'] },
+    { lat:'mora',          correct:'μέριμνα',      distractors:['παιδί','ηθική'] },
+    { lat:'sede',          correct:'έδρα',         distractors:['μέριμνα','νύφη'] },
+    { lat:'mortua',        correct:'μαρασμός',     distractors:['έδρα','βίος'] },
+    { lat:'vixit',         correct:'βίος',         distractors:['μαρασμός','έπος'] },
+    { lat:'amavit',        correct:'αμόρε',        distractors:['βίος','παιδί'] },
+    { lat:'matrimonium',   correct:'μητέρα',       distractors:['αμόρε','έδρα'] },
+  ],
+  '39': [
+    { lat:'paupertas',     correct:'παιδί',        distractors:['μάρμαρο','τάξη'] },
+    { lat:'ebore',         correct:'ελέφαντας',    distractors:['παιδί','σάλτο'] },
+    { lat:'simulacra',     correct:'όμοιος',       distractors:['ελέφαντας','μόδα'] },
+    { lat:'marmor',        correct:'μάρμαρο',      distractors:['όμοιος','πατρίδα'] },
+    { lat:'materiam',      correct:'ματεριαλισμός',distractors:['μάρμαρο','τριπλός'] },
+    { lat:'optimum',       correct:'οπτιμιστής',   distractors:['ματεριαλισμός','παιδί'] },
+    { lat:'modo',          correct:'μόδα',         distractors:['οπτιμιστής','σάλτο'] },
+    { lat:'divitiis',      correct:'Δίας',         distractors:['μόδα','τάξη'] },
+    { lat:'patria',        correct:'πατρίδα',      distractors:['Δίας','ελέφαντας'] },
+    { lat:'exilio',        correct:'σάλτο',        distractors:['πατρίδα','μάρμαρο'] },
+    { lat:'miles',         correct:'μιλιταρισμός', distractors:['σάλτο','όμοιος'] },
+  ],
+  '40': [
+    { lat:'senatum',       correct:'σενιόρ',       distractors:['μνήμη','κονσέρβα'] },
+    { lat:'agmina',        correct:'παράγω',       distractors:['σενιόρ','έδρα'] },
+    { lat:'circumsedisti', correct:'έδρα',         distractors:['παράγω','μιλιταρισμός'] },
+    { lat:'corpore',       correct:'κορπορατισμός',distractors:['έδρα','σενιόρ'] },
+    { lat:'meminero',      correct:'μνήμη',        distractors:['κορπορατισμός','παράγω'] },
+    { lat:'conservatam',   correct:'κονσέρβα',     distractors:['μνήμη','κορπορατισμός'] },
+  ],
+  '41': [
+    { lat:'antiquus',      correct:'αντίκα',       distractors:['κουλτούρα','βίος'] },
+    { lat:'colere',        correct:'κουλτούρα',    distractors:['αντίκα','ουμανισμός'] },
+    { lat:'hominum',       correct:'ουμανισμός',   distractors:['κουλτούρα','μέριμνα'] },
+    { lat:'memoria',       correct:'μέριμνα',      distractors:['ουμανισμός','σκαρίφημα'] },
+    { lat:'scribere',      correct:'σκαρίφημα',    distractors:['μέριμνα','σκόπελος'] },
+    { lat:'scopulis',      correct:'σκόπελος',     distractors:['σκαρίφημα','ρήμα'] },
+    { lat:'verbis',        correct:'ρήμα',         distractors:['σκόπελος','βίος'] },
+    { lat:'vivimus',       correct:'βίος',         distractors:['ρήμα','βούληση'] },
+    { lat:'volunt',        correct:'βούληση',      distractors:['βίος','πέτο'] },
+    { lat:'pectore',       correct:'πέτο',         distractors:['βούληση','πλανήτης'] },
+    { lat:'plana',         correct:'πλανήτης',     distractors:['πέτο','αντίκα'] },
+  ],
+  '42': [
+    { lat:'auctoritatem',  correct:'αύξηση',       distractors:['κρέας','λόγος'] },
+    { lat:'crudelis',      correct:'κρέας',        distractors:['αύξηση','όμοιος'] },
+    { lat:'dissimulat',    correct:'όμοιος',       distractors:['κρέας','πειρατής'] },
+    { lat:'imperitus',     correct:'πειρατής',     distractors:['όμοιος','λόγος'] },
+    { lat:'intellegis',    correct:'λόγος',        distractors:['πειρατής','μύλος'] },
+    { lat:'mollis',        correct:'μύλος',        distractors:['λόγος','γέννηση'] },
+    { lat:'nascitur',      correct:'γέννηση',      distractors:['μύλος','βαίνω'] },
+    { lat:'pervenit',      correct:'βαίνω',        distractors:['γέννηση','ρήγας'] },
+    { lat:'regius',        correct:'ρήγας',        distractors:['βαίνω','αύξηση'] },
+  ],
+  '43': [
+    { lat:'captivus',      correct:'κάπτω',        distractors:['σύζυγος','φινάλε'] },
+    { lat:'coniunx',       correct:'σύζυγος',      distractors:['κάπτω','σάλτο'] },
+    { lat:'exsul',         correct:'σάλτο',        distractors:['σύζυγος','ελεύθερος'] },
+    { lat:'filius',        correct:'θηλάζω',       distractors:['σάλτο','φινάλε'] },
+    { lat:'finis',         correct:'φινάλε',       distractors:['θηλάζω','οίστρος'] },
+    { lat:'ira',           correct:'οίστρος',      distractors:['φινάλε','ελεύθερος'] },
+    { lat:'liber',         correct:'ελεύθερος',    distractors:['οίστρος','μένω'] },
+    { lat:'maneo',         correct:'μένω',         distractors:['ελεύθερος','μητέρα'] },
+    { lat:'mater',         correct:'μητέρα',       distractors:['μένω','μουράγιο'] },
+    { lat:'moenia',        correct:'μουράγιο',     distractors:['μητέρα','μαρασμός'] },
+    { lat:'moritur',       correct:'μαρασμός',     distractors:['μουράγιο','πατρίδα'] },
+    { lat:'patria',        correct:'πατρίδα',      distractors:['μαρασμός','ταρσός'] },
+    { lat:'terra',         correct:'ταρσός',       distractors:['πατρίδα','βίος'] },
+    { lat:'vita',          correct:'βίος',         distractors:['ταρσός','κάπτω'] },
+  ],
+  '44': [
+    { lat:'amicitiam',     correct:'αμόρε',        distractors:['πίστη','τύραννος'] },
+    { lat:'fides',         correct:'πίστη',        distractors:['αμόρε','σάλτο'] },
+    { lat:'exulat',        correct:'σάλτο',        distractors:['πίστη','κομπιούτερ'] },
+    { lat:'putant',        correct:'κομπιούτερ',   distractors:['σάλτο','όμοιος'] },
+    { lat:'simulationis',  correct:'όμοιος',       distractors:['κομπιούτερ','σπέκουλα'] },
+    { lat:'suspicionem',   correct:'σπέκουλα',     distractors:['όμοιος','τέμπο'] },
+    { lat:'tempore',       correct:'τέμπο',        distractors:['σπέκουλα','τύραννος'] },
+    { lat:'tyranni',       correct:'τύραννος',     distractors:['τέμπο','βίος'] },
+    { lat:'vita',          correct:'βίος',         distractors:['τύραννος','αμόρε'] },
+  ],
+  '45': [
+    { lat:'celeriter',     correct:'κέλητας',      distractors:['γνώση','λεγεώνα'] },
+    { lat:'cognovisset',   correct:'γνώση',        distractors:['κέλητας','επιστολή'] },
+    { lat:'epistulam',     correct:'επιστολή',     distractors:['γνώση','ιππασία'] },
+    { lat:'equites',       correct:'ιππασία',      distractors:['επιστολή','λεγεώνα'] },
+    { lat:'legatos',       correct:'λεγεώνα',      distractors:['ιππασία','μνήμη'] },
+    { lat:'monuisset',     correct:'μνήμη',        distractors:['λεγεώνα','πειρατής'] },
+    { lat:'periculum',     correct:'πειρατής',     distractors:['μνήμη','ηδονή'] },
+    { lat:'persuasisset',  correct:'ηδονή',        distractors:['πειρατής','τρακτέρ'] },
+    { lat:'tragulam',      correct:'τρακτέρ',      distractors:['ηδονή','κέλητας'] },
+  ],
+  '46': [
+    { lat:'censent',       correct:'κήνσορας',     distractors:['κομμουνισμός','φιλόσοφος'] },
+    { lat:'communis',      correct:'κομμουνισμός', distractors:['κήνσορας','επόμενος'] },
+    { lat:'consequitur',   correct:'επόμενος',     distractors:['κομμουνισμός','Δίας'] },
+    { lat:'deus',          correct:'Δίας',         distractors:['επόμενος','μουντιάλ'] },
+    { lat:'mundum',        correct:'μουντιάλ',     distractors:['Δίας','γέννηση'] },
+    { lat:'natura',        correct:'γέννηση',      distractors:['μουντιάλ','νεύμα'] },
+    { lat:'numen',         correct:'νεύμα',        distractors:['γέννηση','πάρτη'] },
+    { lat:'partem',        correct:'πάρτη',        distractors:['νεύμα','φιλόσοφος'] },
+    { lat:'philosophi',    correct:'φιλόσοφος',    distractors:['πάρτη','ρήγας'] },
+    { lat:'regit',         correct:'ρήγας',        distractors:['φιλόσοφος','βίτσιο'] },
+    { lat:'vituperant',    correct:'βίτσιο',       distractors:['ρήγας','κήνσορας'] },
+  ],
+  '47': [
+    { lat:'aetate',        correct:'αιώνας',       distractors:['τρόμος','βεστιάριο'] },
+    { lat:'deterreri',     correct:'τρόμος',       distractors:['αιώνας','μνήμη'] },
+    { lat:'filia',         correct:'θηλή',         distractors:['τρόμος','σπονδή'] },
+    { lat:'mentionem',     correct:'μνήμη',        distractors:['θηλή','τέμπο'] },
+    { lat:'respondit',     correct:'σπονδή',       distractors:['μνήμη','κριτής'] },
+    { lat:'secreto',       correct:'κριτής',       distractors:['σπονδή','τέμπο'] },
+    { lat:'tempore',       correct:'τέμπο',        distractors:['κριτής','βεστιάριο'] },
+    { lat:'veste',         correct:'βεστιάριο',    distractors:['τέμπο','βούληση'] },
+    { lat:'volunt',        correct:'βούληση',      distractors:['βεστιάριο','αιώνας'] },
+  ],
+  '48': [
+    { lat:'admiratione',   correct:'μειδίαμα',     distractors:['κέρατο','δόγμα'] },
+    { lat:'cervam',        correct:'κέρατο',       distractors:['μειδίαμα','κύβος'] },
+    { lat:'cubiculo',      correct:'κύβος',        distractors:['κέρατο','Δίας'] },
+    { lat:'dies',          correct:'Δίας',         distractors:['κύβος','δόγμα'] },
+    { lat:'docuit',        correct:'δόγμα',        distractors:['Δίας','φυγάς'] },
+    { lat:'fugit',         correct:'φυγάς',        distractors:['δόγμα','στίγμα'] },
+    { lat:'instinctus',    correct:'στίγμα',       distractors:['φυγάς','νεύμα'] },
+    { lat:'numen',         correct:'νεύμα',        distractors:['στίγμα','σερβιτόρος'] },
+    { lat:'servum',        correct:'σερβιτόρος',   distractors:['νεύμα','ύπνος'] },
+    { lat:'somno',         correct:'ύπνος',        distractors:['σερβιτόρος','μειδίαμα'] },
+  ],
+  '49': [
+    { lat:'amore',         correct:'αμόρε',        distractors:['άνεμος','κύβος'] },
+    { lat:'animo',         correct:'άνεμος',       distractors:['αμόρε','κριτής'] },
+    { lat:'certa',         correct:'κριτής',       distractors:['άνεμος','γνώση'] },
+    { lat:'cognovit',      correct:'γνώση',        distractors:['κριτής','κύβος'] },
+    { lat:'cubiculo',      correct:'κύβος',        distractors:['γνώση','σκαλίζω'] },
+    { lat:'cultro',        correct:'σκαλίζω',      distractors:['κύβος','πειρατής'] },
+    { lat:'expertus',      correct:'πειρατής',     distractors:['σκαλίζω','βούληση'] },
+    { lat:'vult',          correct:'βούληση',      distractors:['πειρατής','ουλή'] },
+    { lat:'vulnerat',      correct:'ουλή',         distractors:['βούληση','νύχι'] },
+    { lat:'ungues',        correct:'νύχι',         distractors:['ουλή','αμόρε'] },
+  ],
+  '50': [
+    { lat:'conscripti',    correct:'σκαρίφημα',    distractors:['τάση','βαρύς'] },
+    { lat:'contendit',     correct:'τάση',         distractors:['σκαρίφημα','ιμπεριαλισμός'] },
+    { lat:'gravem',        correct:'βαρύς',        distractors:['τάση','μάστορας'] },
+    { lat:'imperium',      correct:'ιμπεριαλισμός',distractors:['βαρύς','σενιόρ'] },
+    { lat:'magistro',      correct:'μάστορας',     distractors:['ιμπεριαλισμός','βούληση'] },
+    { lat:'malevolentiam', correct:'βούληση',      distractors:['μάστορας','σενιόρ'] },
+    { lat:'senatus',       correct:'σενιόρ',       distractors:['βούληση','πατέρας'] },
+    { lat:'patrem',        correct:'πατέρας',      distractors:['σενιόρ','σόλο'] },
+    { lat:'solus',         correct:'σόλο',         distractors:['πατέρας','σκαρίφημα'] },
+  ],
+  '30': [
+    { lat:'luxuriae',      correct:'λούσο',        distractors:['φαμίλια','θρίαμβος'] },
+    { lat:'continenter',   correct:'κοντέινερ',    distractors:['λούσο','μέρος'] },
+    { lat:'nomen',         correct:'όνομα',        distractors:['κοντέινερ','ονόρε'] },
+    { lat:'familiae',      correct:'φαμίλια',      distractors:['όνομα','λούσο'] },
+    { lat:'memoria',       correct:'μέρος',        distractors:['φαμίλια','θρίαμβος'] },
+    { lat:'generis',       correct:'γένεση',       distractors:['μέρος','βιρτουόζος'] },
+    { lat:'honos',         correct:'ονόρε',        distractors:['γένεση','φαμίλια'] },
+    { lat:'deportatum',    correct:'πόρτα',        distractors:['ονόρε','λούσο'] },
+    { lat:'virtutis',      correct:'βιρτουόζος',   distractors:['πόρτα','γένεση'] },
+    { lat:'patre',         correct:'πατέρας',      distractors:['βιρτουόζος','όνομα'] },
+    { lat:'imperatore',    correct:'ιμπεριαλισμός',distractors:['πατέρας','κοντέινερ'] },
+    { lat:'triumphum',     correct:'θρίαμβος',     distractors:['ιμπεριαλισμός','μέρος'] },
+  ],
+};
+
+// ══════════════════════════════════════════════════════════
+// NAV — κείμενα 16-50
+// ══════════════════════════════════════════════════════════
+const AVAILABLE = new Set(['16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50']);
+
+function buildNav() {
+  const grid = document.getElementById('nav-grid');
+  for (let i = 16; i <= 50; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn' + (AVAILABLE.has(String(i)) ? ' has-exercise' : '');
+    btn.textContent = i;
+    btn.dataset.n = i;
+    btn.onclick = () => showEx(String(i));
+    grid.appendChild(btn);
+  }
+}
+
+function hideAll() {
+  document.querySelectorAll('.exercise-wrapper').forEach(e => e.classList.remove('active'));
+  document.getElementById('coming-soon').style.display = 'none';
+}
+
+function showEx(n) {
+  // nav active — clear both sets
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.n == n));
+  document.querySelectorAll('.rev-nav-btn').forEach(b => b.classList.remove('active'));
+
+  hideAll();
+
+  const wrapper = document.getElementById('ex-' + n);
+  if (wrapper) {
+    wrapper.classList.add('active');
+    if (!wrapper.dataset.built) {
+      buildExercise(n);
+      wrapper.dataset.built = '1';
+    }
+  } else {
+    document.getElementById('cs-title').textContent = 'Κείμενο ' + n;
+    document.getElementById('coming-soon').style.display = 'block';
+  }
+}
+
+function showRev(key) {
+  // nav active — clear both sets
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.rev-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.rev == key));
+
+  hideAll();
+
+  const panelId = 'rev-panel-' + key.replace('rev-','');
+  const wrapper = document.getElementById('ex-' + key);
+  if (wrapper) {
+    wrapper.classList.add('active');
+    if (!wrapper.dataset.built) {
+      if (key === 'rev-a') buildReviewDnD('rev-panel-a', REV_A);
+      else if (key === 'rev-b') buildReviewMC('rev-panel-b', REV_B);
+      else if (key === 'rev-c') buildReviewDnD('rev-panel-c', REV_C);
+      wrapper.dataset.built = '1';
+    }
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+// EXERCISE ENGINE
+// ══════════════════════════════════════════════════════════
+const exState = {}; // n → { correct, zoneOccupied, zoneCorrect, chipData }
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildChipData(targets) {
+  const chips = [];
+  const seen = new Set();
+  // correct chips
+  targets.forEach((t,i) => {
+    if (!seen.has(t.correct)) {
+      seen.add(t.correct);
+      chips.push({ text: t.correct, correctFor: i });
+    }
+  });
+  // distractor chips (only if not already a correct for someone)
+  targets.forEach((t) => {
+    t.distractors.forEach(d => {
+      const isCorrectElsewhere = targets.some(tt => tt.correct === d);
+      if (!isCorrectElsewhere && !seen.has(d)) {
+        seen.add(d);
+        chips.push({ text: d, correctFor: -1 });
+      }
+    });
+  });
+  return chips;
+}
+
+function buildExercise(n) {
+  const targets = DATA[n];
+  const chipData = buildChipData(targets);
+
+  exState[n] = {
+    correct: 0,
+    chipData,
+    zoneOccupied: {},
+    zoneCorrect: {},
+  };
+  targets.forEach((_,i) => {
+    exState[n].zoneOccupied[i] = null;
+    exState[n].zoneCorrect[i] = false;
+  });
+
+  // Build target rows
+  const targetsCol = document.getElementById('targets-' + n);
+  targetsCol.innerHTML = '';
+  targets.forEach((t,i) => {
+    const row = document.createElement('div');
+    row.className = 'target-row';
+    row.innerHTML = `<div class="target-label">${t.lat}</div>
+      <div class="drop-zone" id="zone-${n}-${i}" data-n="${n}" data-idx="${i}">
+        <span class="placeholder">⟵ σύρε εδώ</span>
+      </div>`;
+    targetsCol.appendChild(row);
+  });
+
+  // Build chip pool
+  const pool = document.getElementById('pool-' + n);
+  pool.innerHTML = '';
+  shuffle(chipData.map((_,ci)=>ci)).forEach(ci => {
+    pool.appendChild(makeChip(n, ci));
+  });
+
+  // Attach zone events
+  document.querySelectorAll(`.drop-zone[data-n="${n}"]`).forEach(z => attachZone(z));
+
+  updateScore(n);
+}
+
+function resetEx(n) {
+  if (!DATA[n]) return;
+  const wrapper = document.getElementById('ex-'+n);
+  wrapper.dataset.built = '';
+  buildExercise(n);
+}
+
+// ── SCORE ──
+function updateScore(n) {
+  const targets = DATA[n];
+  const c = exState[n].correct;
+  const total = targets.length;
+  document.getElementById('score-'+n).textContent = `${c} / ${total}`;
+  document.getElementById('fill-'+n).style.width = `${(c/total)*100}%`;
+  document.getElementById('congrats-'+n).classList.toggle('show', c === total);
+}
+
+// ── CHIP ──
+function makeChip(n, ci) {
+  const chip = document.createElement('div');
+  chip.className = 'chip';
+  chip.id = `chip-${n}-${ci}`;
+  chip.dataset.n = n;
+  chip.dataset.ci = ci;
+  chip.textContent = exState[n].chipData[ci].text;
+  chip.setAttribute('draggable', true);
+  chip.addEventListener('dragstart', onDragStart);
+  chip.addEventListener('dragend', onDragEnd);
+  chip.addEventListener('touchstart', onTouchStart, { passive: false });
+  return chip;
+}
+
+// ── DROP LOGIC ──
+function tryDrop(chipEl, zoneEl) {
+  const n = zoneEl.dataset.n;
+  const zoneIdx = parseInt(zoneEl.dataset.idx);
+  const st = exState[n];
+  if (st.zoneCorrect[zoneIdx]) return;
+
+  const ci = parseInt(chipEl.dataset.ci);
+  const isCorrect = st.chipData[ci].correctFor === zoneIdx;
+
+  // Evict existing chip from zone
+  if (st.zoneOccupied[zoneIdx] !== null) evictZone(n, zoneIdx);
+
+  // Remove chip from its previous zone if any
+  const prevZone = findChipZone(n, ci);
+  if (prevZone !== null) evictZone(n, prevZone, false);
+  else chipEl.remove();
+
+  if (isCorrect) {
+    zoneEl.innerHTML = '';
+    zoneEl.classList.remove('incorrect');
+    zoneEl.classList.add('correct');
+    zoneEl.textContent = st.chipData[ci].text;
+    st.zoneOccupied[zoneIdx] = ci;
+    st.zoneCorrect[zoneIdx] = true;
+    st.correct++;
+    updateScore(n);
+  } else {
+    // show briefly then bounce back
+    zoneEl.innerHTML = '';
+    zoneEl.classList.add('incorrect');
+    zoneEl.textContent = st.chipData[ci].text;
+    st.zoneOccupied[zoneIdx] = ci;
+    chipEl.classList.add('wrong-anim');
+    document.getElementById('pool-'+n).appendChild(chipEl);
+    reAttachChip(chipEl, n);
+    setTimeout(() => {
+      zoneEl.classList.remove('incorrect');
+      zoneEl.innerHTML = '<span class="placeholder">⟵ σύρε εδώ</span>';
+      attachZone(zoneEl);
+      st.zoneOccupied[zoneIdx] = null;
+      chipEl.classList.remove('wrong-anim');
+    }, 750);
+  }
+}
+
+function findChipZone(n, ci) {
+  const occ = exState[n].zoneOccupied;
+  for (const [idx, val] of Object.entries(occ)) {
+    if (val === ci) return parseInt(idx);
+  }
+  return null;
+}
+
+function evictZone(n, zoneIdx, restoreChip=true) {
+  const st = exState[n];
+  const ci = st.zoneOccupied[zoneIdx];
+  if (ci === null) return;
+  const zone = document.getElementById(`zone-${n}-${zoneIdx}`);
+  if (st.zoneCorrect[zoneIdx]) st.correct--;
+  zone.classList.remove('correct','incorrect');
+  zone.innerHTML = '<span class="placeholder">⟵ σύρε εδώ</span>';
+  attachZone(zone);
+  st.zoneOccupied[zoneIdx] = null;
+  st.zoneCorrect[zoneIdx] = false;
+  if (restoreChip) {
+    let chip = document.getElementById(`chip-${n}-${ci}`);
+    if (!chip) {
+      chip = makeChip(n, ci);
+      document.getElementById('pool-'+n).appendChild(chip);
+    }
+  }
+}
+
+// ── DESKTOP DND ──
+let draggedChip = null;
+
+function onDragStart(e) {
+  draggedChip = e.currentTarget;
+  draggedChip.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function onDragEnd() {
+  if (draggedChip) draggedChip.classList.remove('dragging');
+  draggedChip = null;
+}
+function attachZone(zone) {
+  zone.removeEventListener('dragover', onDragOver);
+  zone.removeEventListener('dragleave', onDragLeave);
+  zone.removeEventListener('drop', onDrop);
+  zone.addEventListener('dragover', onDragOver);
+  zone.addEventListener('dragleave', onDragLeave);
+  zone.addEventListener('drop', onDrop);
+}
+function reAttachChip(chip, n) {
+  chip.setAttribute('draggable', true);
+  chip.removeEventListener('dragstart', onDragStart);
+  chip.removeEventListener('dragend', onDragEnd);
+  chip.removeEventListener('touchstart', onTouchStart);
+  chip.addEventListener('dragstart', onDragStart);
+  chip.addEventListener('dragend', onDragEnd);
+  chip.addEventListener('touchstart', onTouchStart, { passive:false });
+}
+function onDragOver(e) {
+  e.preventDefault();
+  if (!this.classList.contains('correct')) this.classList.add('drag-over');
+}
+function onDragLeave() { this.classList.remove('drag-over'); }
+function onDrop(e) {
+  e.preventDefault();
+  this.classList.remove('drag-over');
+  if (draggedChip) tryDrop(draggedChip, this);
+}
+
+// ── TOUCH DND ──
+const ghost = document.getElementById('drag-ghost');
+let touchChip = null;
+
+function onTouchStart(e) {
+  touchChip = e.currentTarget;
+  const t = e.touches[0];
+  ghost.textContent = touchChip.textContent;
+  ghost.style.display = 'block';
+  ghost.style.left = t.clientX+'px';
+  ghost.style.top = t.clientY+'px';
+  touchChip.classList.add('dragging');
+  document.addEventListener('touchmove', onTouchMove, { passive:false });
+  document.addEventListener('touchend', onTouchEnd);
+}
+function onTouchMove(e) {
+  e.preventDefault();
+  const t = e.touches[0];
+  ghost.style.left = t.clientX+'px';
+  ghost.style.top = t.clientY+'px';
+  ghost.style.display = 'none';
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  ghost.style.display = 'block';
+  document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+  const zone = el ? el.closest('.drop-zone') : null;
+  if (zone && !zone.classList.contains('correct')) zone.classList.add('drag-over');
+}
+function onTouchEnd(e) {
+  ghost.style.display = 'none';
+  document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+  if (touchChip) {
+    touchChip.classList.remove('dragging');
+    const t = e.changedTouches[0];
+    ghost.style.display = 'none';
+    const el = document.elementFromPoint(t.clientX, t.clientY);
+    const zone = el ? el.closest('.drop-zone') : null;
+    if (zone) tryDrop(touchChip, zone);
+  }
+  touchChip = null;
+  document.removeEventListener('touchmove', onTouchMove);
+  document.removeEventListener('touchend', onTouchEnd);
+}
+
+// ══ INIT ══
+buildNav();
+showEx('16');
+
+// ══════════════════════════════════════════════════════════
+// ΕΠΑΝΑΛΗΠΤΙΚΕΣ ΑΣΚΗΣΕΙΣ — DATA
+// ══════════════════════════════════════════════════════════
+
+// Tab A — Drag & Drop (κείμενα 16-27)
+const REV_A = [
+  { lat:'gladiis',       correct:'γλαδιόλα',       opts:['γλαδιόλα','λεγεώνα','σινιάλο','ιππασία'] },
+  { lat:'equitatus',     correct:'ιππασία',         opts:['ιππασία','σινιάλο','νούμερο','γλαδιόλα'] },
+  { lat:'copias',        correct:'κόπος',           opts:['κόπος','σινιάλο','νούμερο','τύραννος'] },
+  { lat:'numero',        correct:'νούμερο',         opts:['νούμερο','κόπος','σινιάλο','ιππασία'] },
+  { lat:'signo',         correct:'σινιάλο',         opts:['σινιάλο','νούμερο','λεγεώνα','κόπος'] },
+  { lat:'legio',         correct:'λεγεώνα',         opts:['λεγεώνα','σινιάλο','ιππασία','νούμερο'] },
+  { lat:'periculum',     correct:'πειρατής',        opts:['πειρατής','βαίνω','γέννηση','ρήγας'] },
+  { lat:'rex',           correct:'ρήγας',           opts:['ρήγας','πειρατής','βαίνω','αύξηση'] },
+  { lat:'natura',        correct:'γέννηση',         opts:['γέννηση','ρήγας','πειρατής','μύλος'] },
+  { lat:'memoria',       correct:'μέριμνα',         opts:['μέριμνα','μνήμη','σκαρίφημα','βίος'] },
+  { lat:'vita',          correct:'βίος',            opts:['βίος','μέριμνα','σκαρίφημα','βούληση'] },
+  { lat:'patria',        correct:'πατρίδα',         opts:['πατρίδα','ταρσός','μουράγιο','μαρασμός'] },
+  { lat:'mater',         correct:'μητέρα',          opts:['μητέρα','πατρίδα','θηλάζω','ελεύθερος'] },
+  { lat:'liber',         correct:'ελεύθερος',       opts:['ελεύθερος','μένω','μητέρα','θηλάζω'] },
+  { lat:'finis',         correct:'φινάλε',          opts:['φινάλε','οίστρος','ελεύθερος','σάλτο'] },
+  { lat:'amicitiam',     correct:'αμόρε',           opts:['αμόρε','πίστη','τύραννος','βίος'] },
+  { lat:'tyrannus',      correct:'τύραννος',        opts:['τύραννος','αμόρε','τέμπο','σπέκουλα'] },
+  { lat:'tempore',       correct:'τέμπο',           opts:['τέμπο','τύραννος','πίστη','σπέκουλα'] },
+  { lat:'antiquus',      correct:'αντίκα',          opts:['αντίκα','κουλτούρα','σκόπελος','ρήμα'] },
+  { lat:'verbis',        correct:'ρήμα',            opts:['ρήμα','αντίκα','βίος','πλανήτης'] },
+];
+
+// Tab B — Πολλαπλής Επιλογής (κείμενα 28-39)
+const REV_B = [
+  { lat:'auctoritatem',  correct:'αύξηση',          opts:['αύξηση','κρέας','λόγος','μύλος'] },
+  { lat:'mollis',        correct:'μύλος',           opts:['μύλος','λόγος','γέννηση','κρέας'] },
+  { lat:'intellegis',    correct:'λόγος',           opts:['λόγος','μύλος','πειρατής','βαίνω'] },
+  { lat:'pervenit',      correct:'βαίνω',           opts:['βαίνω','λόγος','ρήγας','γέννηση'] },
+  { lat:'crudelis',      correct:'κρέας',           opts:['κρέας','αύξηση','ρήγας','μύλος'] },
+  { lat:'dissimulat',    correct:'όμοιος',          opts:['όμοιος','κρέας','λόγος','πειρατής'] },
+  { lat:'celeriter',     correct:'κέλητας',         opts:['κέλητας','γνώση','λεγεώνα','τρακτέρ'] },
+  { lat:'epistulam',     correct:'επιστολή',        opts:['επιστολή','ιππασία','λεγεώνα','γνώση'] },
+  { lat:'legatos',       correct:'λεγεώνα',         opts:['λεγεώνα','ιππασία','επιστολή','μνήμη'] },
+  { lat:'tragulam',      correct:'τρακτέρ',         opts:['τρακτέρ','ηδονή','κέλητας','γνώση'] },
+  { lat:'persuasisset',  correct:'ηδονή',           opts:['ηδονή','τρακτέρ','μνήμη','κέλητας'] },
+  { lat:'censent',       correct:'κήνσορας',        opts:['κήνσορας','κομμουνισμός','νεύμα','ρήγας'] },
+  { lat:'communis',      correct:'κομμουνισμός',    opts:['κομμουνισμός','κήνσορας','επόμενος','Δίας'] },
+  { lat:'mundus',        correct:'μουντιάλ',        opts:['μουντιάλ','Δίας','γέννηση','νεύμα'] },
+  { lat:'numen',         correct:'νεύμα',           opts:['νεύμα','μουντιάλ','πάρτη','φιλόσοφος'] },
+  { lat:'vitupero',      correct:'βίτσιο',          opts:['βίτσιο','ρήγας','φιλόσοφος','νεύμα'] },
+  { lat:'ebore',         correct:'ελέφαντας',       opts:['ελέφαντας','μάρμαρο','σάλτο','όμοιος'] },
+  { lat:'marmor',        correct:'μάρμαρο',         opts:['μάρμαρο','ελέφαντας','πατρίδα','όμοιος'] },
+  { lat:'materiam',      correct:'ματεριαλισμός',   opts:['ματεριαλισμός','μάρμαρο','οπτιμιστής','τριπλός'] },
+  { lat:'miles',         correct:'μιλιταρισμός',    opts:['μιλιταρισμός','σάλτο','μάρμαρο','πατρίδα'] },
+];
+
+// Tab C — Drag & Drop (κείμενα 40-50)
+const REV_C = [
+  { lat:'senatum',       correct:'σενιόρ',          opts:['σενιόρ','μνήμη','κονσέρβα','παράγω'] },
+  { lat:'conservatam',   correct:'κονσέρβα',        opts:['κονσέρβα','σενιόρ','μνήμη','έδρα'] },
+  { lat:'hominum',       correct:'ουμανισμός',      opts:['ουμανισμός','κουλτούρα','αντίκα','μέριμνα'] },
+  { lat:'colere',        correct:'κουλτούρα',       opts:['κουλτούρα','ουμανισμός','σκόπελος','βίος'] },
+  { lat:'scopulis',      correct:'σκόπελος',        opts:['σκόπελος','σκαρίφημα','ρήμα','πλανήτης'] },
+  { lat:'plana',         correct:'πλανήτης',        opts:['πλανήτης','σκόπελος','βούληση','αντίκα'] },
+  { lat:'coniunx',       correct:'σύζυγος',         opts:['σύζυγος','κάπτω','σάλτο','φινάλε'] },
+  { lat:'captivus',      correct:'κάπτω',           opts:['κάπτω','σύζυγος','ελεύθερος','θηλάζω'] },
+  { lat:'moenia',        correct:'μουράγιο',        opts:['μουράγιο','μητέρα','μαρασμός','πατρίδα'] },
+  { lat:'terra',         correct:'ταρσός',          opts:['ταρσός','πατρίδα','μουράγιο','βίος'] },
+  { lat:'admiratione',   correct:'μειδίαμα',        opts:['μειδίαμα','κέρατο','κύβος','Δίας'] },
+  { lat:'servum',        correct:'σερβιτόρος',      opts:['σερβιτόρος','νεύμα','ύπνος','δόγμα'] },
+  { lat:'somno',         correct:'ύπνος',           opts:['ύπνος','σερβιτόρος','στίγμα','νεύμα'] },
+  { lat:'instinctus',    correct:'στίγμα',          opts:['στίγμα','φυγάς','δόγμα','ύπνος'] },
+  { lat:'cultro',        correct:'σκαλίζω',         opts:['σκαλίζω','κύβος','γνώση','ουλή'] },
+  { lat:'vulnerat',      correct:'ουλή',            opts:['ουλή','νύχι','βούληση','σκαλίζω'] },
+  { lat:'conscripti',    correct:'σκαρίφημα',       opts:['σκαρίφημα','τάση','βαρύς','σενιόρ'] },
+  { lat:'imperium',      correct:'ιμπεριαλισμός',   opts:['ιμπεριαλισμός','βαρύς','σενιόρ','μάστορας'] },
+  { lat:'magistro',      correct:'μάστορας',        opts:['μάστορας','ιμπεριαλισμός','σόλο','πατέρας'] },
+  { lat:'solus',         correct:'σόλο',            opts:['σόλο','πατέρας','σκαρίφημα','τάση'] },
+];
+
+// ══════════════════════════════════════════════════════════
+// REVIEW ENGINE
+// ══════════════════════════════════════════════════════════
+
+// ── Tab A & C: Drag & Drop (shared engine) ──
+function buildReviewDnD(panelId, data) {
+  const targets = data;
+  const chipData = [];
+  const seen = new Set();
+  targets.forEach((t,i) => {
+    if (!seen.has(t.correct)) { seen.add(t.correct); chipData.push({ text:t.correct, correctFor:i }); }
+  });
+
+  const state = { correct:0, total:targets.length, zoneOccupied:{}, zoneCorrect:{}, chipData };
+  targets.forEach((_,i) => { state.zoneOccupied[i]=null; state.zoneCorrect[i]=false; });
+
+  const suffix = panelId.replace('rev-panel-','');
+  const scoreEl    = document.getElementById('rscore-' + suffix);
+  const fillEl     = document.getElementById('rfill-' + suffix);
+  const congratsEl = document.getElementById('rcongrats-' + suffix);
+
+  function updateScore() {
+    scoreEl.textContent = state.correct + ' / ' + state.total;
+    fillEl.style.width = (state.correct/state.total*100) + '%';
+    if (state.correct === state.total) congratsEl.classList.add('show');
+  }
+
+  const targetsCol = document.getElementById('rtargets-' + suffix);
+  const pool = document.getElementById('rpool-' + suffix);
+  targetsCol.innerHTML = '';
+  pool.innerHTML = '';
+
+  // build zones
+  targets.forEach((t,i) => {
+    const row = document.createElement('div');
+    row.className = 'target-row';
+    row.innerHTML = `<div class="target-label">${t.lat}</div>
+      <div class="drop-zone rev-zone" data-panel="${panelId}" data-idx="${i}">
+        <span class="placeholder">⟵ σύρε εδώ</span>
+      </div>`;
+    targetsCol.appendChild(row);
+  });
+
+  // build chips (shuffle)
+  function revShuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+  revShuffle(chipData.map((_,ci)=>ci)).forEach(ci => {
+    const ch = document.createElement('div');
+    ch.className = 'chip rev-chip';
+    ch.textContent = chipData[ci].text;
+    ch.dataset.ci = ci;
+    ch.setAttribute('draggable','true');
+    pool.appendChild(ch);
+    attachChipEvents(ch, panelId, state, chipData, targets, updateScore, pool);
+  });
+
+  // attach zone events
+  targetsCol.querySelectorAll('.rev-zone').forEach(zone => {
+    zone.addEventListener('dragover', e => { e.preventDefault(); if(!zone.classList.contains('correct')) zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      if (revDraggedChip) revTryDrop(revDraggedChip, zone, panelId, state, chipData, targets, updateScore, pool);
+    });
+  });
+
+  updateScore();
+}
+
+let revDraggedChip = null;
+
+function attachChipEvents(ch, panelId, state, chipData, targets, updateScore, pool) {
+  ch.addEventListener('dragstart', () => { revDraggedChip = ch; ch.classList.add('dragging'); });
+  ch.addEventListener('dragend', () => { revDraggedChip = null; ch.classList.remove('dragging'); });
+  ch.addEventListener('touchstart', e => revOnTouchStart(e, panelId, state, chipData, targets, updateScore, pool), { passive:false });
+}
+
+function revTryDrop(chipEl, zoneEl, panelId, state, chipData, targets, updateScore, pool) {
+  const idx = parseInt(zoneEl.dataset.idx);
+  if (state.zoneCorrect[idx]) return;
+  if (state.zoneOccupied[idx]) {
+    const old = state.zoneOccupied[idx];
+    pool.appendChild(old);
+    attachChipEvents(old, panelId, state, chipData, targets, updateScore, pool);
+    state.zoneOccupied[idx] = null;
+  }
+  const ci = parseInt(chipEl.dataset.ci);
+  const isCorrect = (chipData[ci].correctFor === idx);
+  if (isCorrect) {
+    zoneEl.innerHTML = '';
+    zoneEl.appendChild(chipEl);
+    chipEl.setAttribute('draggable','false');
+    chipEl.removeEventListener('dragstart', ()=>{});
+    zoneEl.classList.add('correct');
+    state.zoneOccupied[idx] = chipEl;
+    state.zoneCorrect[idx] = true;
+    state.correct++;
+    updateScore();
+  } else {
+    zoneEl.classList.add('incorrect');
+    chipEl.classList.add('wrong-anim');
+    setTimeout(()=>{ zoneEl.classList.remove('incorrect'); chipEl.classList.remove('wrong-anim'); }, 750);
+  }
+}
+
+// Touch for review DnD
+let revTouchChip = null, revTouchMeta = null;
+function revOnTouchStart(e, panelId, state, chipData, targets, updateScore, pool) {
+  revTouchChip = e.currentTarget;
+  revTouchMeta = { panelId, state, chipData, targets, updateScore, pool };
+  const t = e.touches[0];
+  ghost.textContent = revTouchChip.textContent;
+  ghost.style.display = 'block';
+  ghost.style.left = t.clientX+'px';
+  ghost.style.top = t.clientY+'px';
+  revTouchChip.classList.add('dragging');
+  document.addEventListener('touchmove', revOnTouchMove, { passive:false });
+  document.addEventListener('touchend', revOnTouchEnd);
+  e.preventDefault();
+}
+function revOnTouchMove(e) {
+  e.preventDefault();
+  const t = e.touches[0];
+  ghost.style.left = t.clientX+'px';
+  ghost.style.top = t.clientY+'px';
+  ghost.style.display = 'none';
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  ghost.style.display = 'block';
+  document.querySelectorAll('.rev-zone').forEach(z => z.classList.remove('drag-over'));
+  const zone = el ? el.closest('.rev-zone') : null;
+  if (zone && !zone.classList.contains('correct')) zone.classList.add('drag-over');
+}
+function revOnTouchEnd(e) {
+  ghost.style.display = 'none';
+  document.querySelectorAll('.rev-zone').forEach(z => z.classList.remove('drag-over'));
+  if (revTouchChip) {
+    revTouchChip.classList.remove('dragging');
+    const t = e.changedTouches[0];
+    ghost.style.display = 'none';
+    const el = document.elementFromPoint(t.clientX, t.clientY);
+    const zone = el ? el.closest('.rev-zone') : null;
+    if (zone && revTouchMeta) {
+      const { panelId, state, chipData, targets, updateScore, pool } = revTouchMeta;
+      revTryDrop(revTouchChip, zone, panelId, state, chipData, targets, updateScore, pool);
+    }
+  }
+  revTouchChip = null; revTouchMeta = null;
+  document.removeEventListener('touchmove', revOnTouchMove);
+  document.removeEventListener('touchend', revOnTouchEnd);
+}
+
+// ── Tab B: Multiple Choice ──
+function buildReviewMC(panelId, data) {
+  const scoreEl    = document.getElementById('rscore-b');
+  const fillEl     = document.getElementById('rfill-b');
+  const congratsEl = document.getElementById('rcongrats-b');
+  const list = document.getElementById('rmc-b');
+  list.innerHTML = '';
+  let correct = 0;
+  const total = data.length;
+
+  function updateScore() {
+    scoreEl.textContent = correct + ' / ' + total;
+    fillEl.style.width = (correct/total*100)+'%';
+    if (correct === total) congratsEl.classList.add('show');
+  }
+  updateScore();
+
+  function revShuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  data.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'mc-item';
+    const q = document.createElement('div');
+    q.className = 'mc-question';
+    q.textContent = (qi+1) + '. Η λατινική λέξη «' + item.lat + '» είναι ομόρριζη με:';
+    div.appendChild(q);
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'mc-options';
+    let answered = false;
+    revShuffle(item.opts).forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'mc-opt';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (answered) return;
+        answered = true;
+        optsDiv.querySelectorAll('.mc-opt').forEach(b => b.classList.add('locked'));
+        if (opt === item.correct) {
+          btn.classList.add('correct-mc');
+          correct++;
+          updateScore();
+        } else {
+          btn.classList.add('wrong-mc');
+          setTimeout(()=>{
+            optsDiv.querySelectorAll('.mc-opt').forEach(b => {
+              if (b.textContent === item.correct) b.classList.add('reveal-mc');
+            });
+          }, 500);
+        }
+      };
+      optsDiv.appendChild(btn);
+    });
+    div.appendChild(optsDiv);
+    list.appendChild(div);
+  });
+}
+
+function resetReview(panelId, type, data) {
+  const suffix = panelId.replace('rev-panel-','');
+  const congratsEl = document.getElementById('rcongrats-' + suffix);
+  if (congratsEl) congratsEl.classList.remove('show');
+  const key = 'rev-' + suffix;
+  const wrapper = document.getElementById('ex-' + key);
+  if (wrapper) delete wrapper.dataset.built;
+  if (type === 'dnd') buildReviewDnD(panelId, data);
+  else buildReviewMC(panelId, data);
+}
+
+function switchExTab(n, tab) {
+  var dndPanel = document.getElementById('tab-dnd-' + n);
+  var mcPanel  = document.getElementById('tab-mc-'  + n);
+  var wrapper  = document.getElementById('ex-' + n);
+  if (!dndPanel || !mcPanel) return;
+  var tabBtns = wrapper.querySelectorAll('.ex-tab-btn');
+  tabBtns.forEach(function(btn) { btn.classList.remove('active'); });
+  if (tab === 'dnd') {
+    if (tabBtns[0]) tabBtns[0].classList.add('active');
+    dndPanel.classList.add('active');
+    mcPanel.classList.remove('active');
+  } else {
+    if (tabBtns[1]) tabBtns[1].classList.add('active');
+    mcPanel.classList.add('active');
+    dndPanel.classList.remove('active');
+    if (!mcPanel.dataset.built) buildMC(n);
+  }
+}
+
+function buildMC(n) {
+  var mcPanel  = document.getElementById('tab-mc-' + n);
+  var list     = document.getElementById('mc-list-' + n);
+  var scoreEl  = document.getElementById('mc-score-' + n);
+  var fillEl   = document.getElementById('mc-fill-' + n);
+  var congrats = document.getElementById('mc-congrats-' + n);
+  if (!list) return;
+  var items = DATA[String(n)];
+  if (!items) return;
+
+  list.innerHTML = '';
+  if (congrats) congrats.classList.remove('show');
+
+  var correct = 0;
+  var total = items.length;
+
+  function updateMCScore() {
+    if (scoreEl) scoreEl.textContent = correct + ' / ' + total;
+    var pct = Math.round((correct / total) * 100);
+    if (fillEl) fillEl.style.width = pct + '%';
+    if (correct === total && congrats) congrats.classList.add('show');
+  }
+  updateMCScore();
+
+  function mcShuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  items.forEach(function(item) {
+    var div = document.createElement('div');
+    div.className = 'mc-item';
+
+    var q = document.createElement('div');
+    q.className = 'mc-question';
+    q.textContent = item.lat;
+    div.appendChild(q);
+
+    var optsDiv = document.createElement('div');
+    optsDiv.className = 'mc-options';
+
+    var opts = mcShuffle([item.correct].concat(item.distractors || []));
+    var answered = false;
+
+    opts.forEach(function(opt) {
+      var btn = document.createElement('button');
+      btn.className = 'mc-opt';
+      btn.textContent = opt;
+      (function(capturedOpt, capturedBtn) {
+        capturedBtn.onclick = function() {
+          if (answered) return;
+          answered = true;
+          var allBtns = optsDiv.querySelectorAll('.mc-opt');
+          for (var i = 0; i < allBtns.length; i++) allBtns[i].classList.add('locked');
+          if (capturedOpt === item.correct) {
+            capturedBtn.classList.add('correct-mc');
+            correct++;
+            updateMCScore();
+          } else {
+            capturedBtn.classList.add('wrong-mc');
+            setTimeout(function() {
+              var allBtns2 = optsDiv.querySelectorAll('.mc-opt');
+              for (var j = 0; j < allBtns2.length; j++) {
+                if (allBtns2[j].textContent === item.correct) allBtns2[j].classList.add('reveal-mc');
+              }
+            }, 500);
+          }
+        };
+      })(opt, btn);
+      optsDiv.appendChild(btn);
+    });
+
+    div.appendChild(optsDiv);
+    list.appendChild(div);
+  });
+
+  mcPanel.dataset.built = '1';
+}
+
+function resetMC(n) {
+  var mcPanel = document.getElementById('tab-mc-' + n);
+  if (mcPanel) delete mcPanel.dataset.built;
+  buildMC(n);
+}
+</script></body></html>
